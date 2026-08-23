@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CapCut Design Studio — Solo Creator Growth Campaign</title>
+<style>
+:root{
+  --bg:#07070a; --panel:#111217; --panel2:#171921; --text:#f7f7fb; --muted:#a7aab8;
+  --line:rgba(255,255,255,.10); --accent:#a855f7; --accent2:#22d3ee; --accent3:#f0abfc;
+  --light:#f6f6f8; --ink:#13141a; --ink2:#555866; --white:#fff;
+  --shadow:0 22px 80px rgba(0,0,0,.22);
+  --radius:22px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+a{color:inherit;text-decoration:none} button{font:inherit}
+.nav{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:linear-gradient(rgba(7,7,10,.93),rgba(7,7,10,.64),transparent);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}.brandmark{width:27px;height:27px;border:2px solid #fff;border-radius:7px;transform:rotate(45deg);position:relative}.brandmark:after{content:"";position:absolute;inset:5px;border:2px solid var(--accent2);border-radius:4px}.navlinks{display:flex;gap:22px;color:#c6c8d4;font-size:13px}.navlinks a:hover{color:#fff}.navlinks a.active-nav{color:#fff;position:relative}.navlinks a.active-nav:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:999px;background:linear-gradient(90deg,#b56cff,#36d6ef)}.lang{display:flex;gap:4px;border:1px solid var(--line);padding:4px;border-radius:999px}.lang button{background:none;border:0;color:#9da0ae;padding:7px 9px;border-radius:999px;cursor:pointer}.lang button.active{background:#fff;color:#101117}
+.hero{padding:160px 5vw 90px;position:relative;overflow:hidden;background:radial-gradient(circle at 82% 20%,rgba(168,85,247,.20),transparent 30%),radial-gradient(circle at 15% 20%,rgba(34,211,238,.10),transparent 25%)}
+.hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent3);font-weight:700}.hero h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:16px 0 22px}.hero h1 span{background:linear-gradient(90deg,#fff,#c084fc 55%,#67e8f9);-webkit-background-clip:text;color:transparent}.hero p{max-width:640px;font-size:19px;color:#c0c2ce}.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:13px 18px;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#c084fc,#22d3ee);color:#0b0b0d;border:0;font-weight:800}.btn.ghost{background:rgba(255,255,255,.03)}
+.hero-visual{position:relative}.browser{background:#0f1117;border:1px solid rgba(255,255,255,.12);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}.browser-top{display:flex;gap:6px;padding:13px 16px;border-bottom:1px solid var(--line)}.dot{width:8px;height:8px;border-radius:50%;background:#70727c}.browser-body{padding:18px}.mini-prompt{background:#181b23;border:1px solid var(--line);border-radius:16px;padding:18px;color:#d8d9e2;font-size:14px}.genrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.gen{aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(140deg,#242734,#6d4b83)}.gen:nth-child(2){background:linear-gradient(140deg,#25354c,#a36a84)}.gen:nth-child(3){background:linear-gradient(140deg,#2c3b33,#9a6c49)}.gen:after{content:"AI generated visual";position:absolute;left:9px;bottom:9px;font-size:10px;background:rgba(0,0,0,.45);padding:5px 7px;border-radius:999px}.scribble{position:absolute;inset:auto 4% 4% auto;color:rgba(255,255,255,.72);font-size:12px;transform:rotate(-5deg)}
+.section{padding:90px 5vw}.section.light{background:var(--light);color:var(--ink)}.wrap{max-width:1200px;margin:0 auto}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:30px}.section h2{font-size:42px;line-height:1.05;letter-spacing:-.045em;margin:8px 0}.section p.lead{max-width:680px;color:var(--muted);font-size:17px}.light p.lead{color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}.light .stat{background:#fff;border-color:#e6e7eb}.stat b{display:block;font-size:42px;letter-spacing:-.04em}.stat span{display:block;margin-top:8px;color:var(--muted);font-size:13px}.light .stat span{color:var(--ink2)}
+.callout{margin-top:20px;padding:18px 20px;border:1px dashed rgba(168,85,247,.45);background:linear-gradient(90deg,rgba(168,85,247,.10),rgba(34,211,238,.05));border-radius:18px;color:#d9d9e4}.light .callout{color:#4c4e59;background:#fff6ff;border-color:#e2baf8}
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.persona{border:1px solid #e4e5ea;background:#fff;border-radius:22px;padding:22px;transition:.25s;cursor:pointer}.persona:hover,.persona.active{transform:translateY(-4px);box-shadow:0 18px 50px rgba(84,72,121,.12);border-color:#bbbdf7}.persona .tag{font-size:11px;color:#6d5ae8;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.persona h3{font-size:22px;margin:12px 0}.persona p{font-size:14px;color:var(--ink2)}.persona ul{padding-left:18px;color:#555866;font-size:14px}.persona .need{margin-top:18px;padding:12px;border-radius:14px;background:#f5f4ff;color:#4c43a8;font-weight:700}
+.workflow{display:grid;grid-template-columns:290px 1fr;gap:22px}.steps{display:flex;flex-direction:column;gap:8px}.stepbtn{border:1px solid #e4e5ea;background:#fff;border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center}.stepbtn .num{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#f0efff;color:#6455db;font-weight:800}.stepbtn.active{background:#101117;color:#fff;border-color:#101117}.stepbtn.active .num{background:#c084fc;color:#13141a}.stepcontent{background:#fff;border:1px solid #e4e5ea;border-radius:24px;padding:30px}.flowtop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.flowtitle{font-size:30px;letter-spacing:-.04em;margin:0}.match{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.box{border:1px solid #ececf0;border-radius:18px;padding:18px}.box.old{background:#fbfbfc}.box.new{background:linear-gradient(180deg,#faf6ff,#f3fcff)}.box h4{margin:0 0 10px;font-size:14px}.box p{margin:0;color:#555866;font-size:14px}.impact{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}.pill{padding:8px 10px;border-radius:999px;background:#f1f1f5;color:#494b56;font-size:12px}.pill.good{background:#eaf8f6;color:#14745e}
+.case{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.casebox{background:#fff;border:1px solid #e4e5ea;border-radius:24px;overflow:hidden}.casehead{padding:20px;border-bottom:1px solid #eee}.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}.frame{aspect-ratio:4/5;border-radius:15px;position:relative;padding:11px;display:flex;align-items:flex-end;color:white;overflow:hidden}.frame:nth-child(1){background:linear-gradient(150deg,#7c5a8c,#d8b1c3)}.frame:nth-child(2){background:linear-gradient(150deg,#4b6b70,#d7a07a)}.frame:nth-child(3){background:linear-gradient(150deg,#6e5a52,#b8d2ba)}.frame:nth-child(4){background:linear-gradient(150deg,#574a73,#f2aa76)}.frame span{font-size:11px;background:rgba(0,0,0,.45);padding:6px 7px;border-radius:10px}.compare{display:grid;grid-template-columns:1fr 1fr}.compare .col{padding:18px}.compare .col:first-child{border-right:1px solid #eee}.sticker{height:180px;border:1px dashed #c9cbd3;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#777b88;font-size:12px;position:relative;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 8px,#f5f5f5 8px,#f5f5f5 16px)}.sticker:after{content:"IMG + ARROW + TEXT + SCREENSHOT";letter-spacing:.08em}.ai{height:180px;border-radius:16px;background:linear-gradient(135deg,#1b1e2a,#55436f 55%,#3f7a89);position:relative;overflow:hidden}.ai .aif{position:absolute;inset:10px;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px;color:#fff;font-size:11px;display:flex;align-items:flex-end}.ai .aif:after{content:"CONTINUOUS VISUAL STORY";background:rgba(0,0,0,.35);padding:6px 7px;border-radius:8px}
+.campaign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.camp{border:1px solid var(--line);background:linear-gradient(180deg,#12141a,#0d0e12);border-radius:22px;overflow:hidden;transition:.25s;cursor:pointer}.camp:hover{transform:translateY(-4px);border-color:rgba(168,85,247,.55)}.camp-top{height:150px;padding:18px;display:flex;justify-content:space-between;align-items:flex-start;background:radial-gradient(circle at 70% 30%,rgba(168,85,247,.22),transparent 38%),linear-gradient(135deg,#11131a,#0b0c11)}.camp-icon{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:800}.camp-body{padding:18px}.camp-body h3{margin:0 0 8px;font-size:21px}.camp-body p{margin:0;color:#afb1bc;font-size:14px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.chip{font-size:11px;padding:6px 8px;border-radius:999px;background:#1a1c24;color:#c8cad5}.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}.modal.open{display:flex}.modal-card{max-width:780px;width:100%;background:#12141a;border:1px solid var(--line);border-radius:24px;padding:26px}.modal-close{float:right;border:0;background:#20232d;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer}.modal h3{font-size:32px;margin:6px 0 12px}.modal p{color:#c2c4cf}.modal .route{margin-top:18px;padding:16px;border-radius:16px;background:#181b23;color:#d9dbe6}.modal .route b{color:#fff}
+.channel{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.channelcard{padding:22px;border-radius:20px;border:1px solid #e4e5ea;background:#fff}.channelcard h3{margin:0 0 6px}.channelcard p{margin:0;color:#555866;font-size:14px}.channelcard .route2{margin-top:12px;font-size:13px;font-weight:700;color:#5b4fca}
+.footer{padding:70px 5vw 30px;background:#050507;border-top:1px solid var(--line)}.footergrid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.3fr .7fr;gap:30px}.sources{font-size:12px;color:#737782}.sources a{text-decoration:underline}.mini{font-size:12px;color:#737782;margin-top:24px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+
+.promo-system{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:28px}.promo-tabs{display:flex;flex-direction:column;gap:8px}.promo-tab{border:1px solid rgba(255,255,255,.10);background:#111318;color:#b8bac6;border-radius:16px;padding:15px 16px;text-align:left;cursor:pointer}.promo-tab.active{background:linear-gradient(135deg,#7c3aed,#0891b2);color:#fff;border-color:transparent}.promo-tab strong{display:block;font-size:14px}.promo-tab span{display:block;font-size:11px;margin-top:5px;opacity:.76}.promo-detail{background:linear-gradient(180deg,#111318,#0d0e12);border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:26px}.promo-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.promo-stat{padding:14px;border-radius:15px;background:#171922;border:1px solid rgba(255,255,255,.06)}.promo-stat b{display:block;font-size:11px;letter-spacing:.08em;color:#8f92a1}.promo-stat span{display:block;margin-top:6px;font-size:13px;color:#e8e9ef}.promo-route{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.promo-route .box{background:#171922;border-color:rgba(255,255,255,.06)}.promo-route .box p{color:#b9bbc6}.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.week{border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:18px;background:#101217}.week .wk{font-size:11px;color:#a78bfa;font-weight:800;letter-spacing:.1em}.week h4{margin:8px 0 8px}.week p{font-size:13px;color:#aeb1bc;margin:0}.exec-strip{margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 18px;border-radius:17px;background:linear-gradient(90deg,rgba(168,85,247,.14),rgba(34,211,238,.08));border:1px solid rgba(168,85,247,.25)}.exec-strip b{font-size:14px}.exec-strip span{font-size:12px;color:#bfc1cc}.metric-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.metric{font-size:11px;padding:6px 8px;border-radius:999px;background:#1d2029;color:#d6d8e0}.creator-brief{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}.creator-brief .box{background:#fff}.creator-brief .box p{font-size:13px}.light .promo-system{color:var(--text)}
+
+@media(max-width:900px){.hero-grid,.case,.workflow,.promo-system{grid-template-columns:1fr}.stats,.persona-grid,.campaign-grid,.calendar,.creator-brief{grid-template-columns:1fr 1fr}.channel{grid-template-columns:1fr}.promo-meta{grid-template-columns:1fr 1fr}.navlinks{display:none}.hero{padding-top:130px}.section{padding:70px 5vw}}
+@media(max-width:600px){.stats,.persona-grid,.campaign-grid,.genrow,.match,.promo-meta,.calendar,.creator-brief,.promo-route{grid-template-columns:1fr}.section h2{font-size:34px}.hero h1{font-size:50px}.frames{grid-template-columns:1fr 1fr}.footergrid{grid-template-columns:1fr}.nav{padding:14px 4vw}}
+
+/* v3 interaction + responsive system */
+:root{
+  --text:#f4f5f8;
+  --muted:#a5a8b6;
+  --ink:#17191f;
+  --ink2:#565a66;
+  --accent:#b56cff;
+  --accent2:#36d6ef;
+  --line-soft:rgba(255,255,255,.12);
+  --light:#f5f6f8;
+  --light-line:#e2e4ea;
+}
+body{font-size:clamp(15px,1.05vw,17px);letter-spacing:-.008em;overflow-x:hidden}
+button,a{touch-action:manipulation}
+.nav{padding:14px clamp(18px,4vw,64px);min-height:64px}
+.navlinks{font-size:clamp(12px,.9vw,14px);gap:clamp(12px,1.8vw,26px)}
+.brand{font-size:clamp(14px,1vw,16px)}
+.hero{padding:clamp(132px,13vw,175px) clamp(18px,5vw,72px) clamp(70px,8vw,100px)}
+.hero-grid,.wrap{max-width:1240px}
+.hero h1{font-size:clamp(46px,6.2vw,84px)}
+.hero p{font-size:clamp(16px,1.45vw,20px);line-height:1.6}
+.section{padding:clamp(64px,7vw,96px) clamp(18px,5vw,72px)}
+.section h2{font-size:clamp(32px,3.4vw,46px)}
+.section p.lead{font-size:clamp(15px,1.25vw,18px);line-height:1.65}
+.stat b{font-size:clamp(34px,3.2vw,46px)}
+.persona{padding:clamp(18px,1.8vw,24px)}
+.persona h3,.camp-body h3{font-size:clamp(19px,1.6vw,23px)}
+.persona p,.persona ul,.camp-body p,.channelcard p{font-size:clamp(13px,1vw,15px);line-height:1.65}
+.stepbtn{font-size:clamp(13px,1vw,15px);padding:14px}
+.stepcontent{padding:clamp(20px,2.3vw,30px)}
+.flowtitle{font-size:clamp(24px,2.4vw,33px)}
+.box p,.week p{font-size:clamp(13px,1vw,15px);line-height:1.65}
+.camp-body{padding:clamp(16px,1.5vw,20px)}
+.camp-top{height:clamp(118px,10vw,150px)}
+.camp-body p{color:#b9bcc6}
+.modal-card{max-height:min(82vh,720px);overflow:auto}
+.channel-grid{display:grid;grid-template-columns:280px 1fr;gap:18px;margin-top:26px}
+.channel-tabs{display:flex;flex-direction:column;gap:8px}
+.channel-tab{border:1px solid var(--light-line);background:#fff;border-radius:16px;padding:15px 16px;text-align:left;cursor:pointer;transition:.22s;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
+.channel-tab:hover{transform:translateY(-2px);border-color:#b9b4f8}
+.channel-tab.active{background:#17191f;color:#fff;border-color:#17191f;box-shadow:0 16px 36px rgba(23,25,31,.12)}
+.channel-tab .meta{font-size:11px;color:#7c8190;text-transform:uppercase;letter-spacing:.08em}
+.channel-tab.active .meta{color:#c7b8ff}
+.channel-detail{background:#fff;border:1px solid var(--light-line);border-radius:24px;padding:clamp(20px,2.2vw,30px);min-height:360px;box-shadow:0 18px 48px rgba(34,32,56,.06)}
+.channel-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.channel-detail h3{font-size:clamp(27px,2.5vw,36px);letter-spacing:-.04em;margin:6px 0 10px;color:var(--ink)}
+.channel-detail .summary{color:var(--ink2);font-size:clamp(14px,1.1vw,16px);line-height:1.7}
+.channel-route{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.route-node{padding:8px 10px;background:#f1f2f6;border:1px solid #e4e5ea;border-radius:999px;font-size:12px;color:#4c505c}
+.channel-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.channel-action{padding:14px;border-radius:16px;background:#f7f7fb;border:1px solid #e9eaf0}
+.channel-action b{display:block;font-size:12px;color:#6d55d9;text-transform:uppercase;letter-spacing:.08em}
+.channel-action span{display:block;margin-top:6px;font-size:13px;line-height:1.55;color:#4e525e}
+.reach-board{margin-top:18px;border-radius:20px;background:#17191f;color:#f4f5f8;padding:18px}
+.reach-board .board-title{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.reach-board .board-title b{font-size:13px}
+.reach-board .board-title span{font-size:11px;color:#9da1ad}
+.reach-meter{height:8px;border-radius:999px;background:#2a2d36;overflow:hidden;margin-top:12px}
+.reach-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:inherit;transition:width .35s ease}
+.channel-note{margin-top:12px;font-size:12px;color:#6c707c;line-height:1.6}
+.device-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.device-bar button{border:1px solid #dfe1e7;background:#fff;color:#4d515c;border-radius:999px;padding:7px 10px;font-size:11px;cursor:pointer}
+.device-bar button.active{background:#17191f;color:#fff;border-color:#17191f}
+.channel-sequence{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.sequence-card{padding:14px;border-radius:16px;border:1px solid #e4e5ea;background:linear-gradient(180deg,#fff,#f8f8fb)}
+.sequence-card .step{font-size:10px;color:#765de0;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sequence-card h4{margin:7px 0 5px;font-size:14px;color:var(--ink)}
+.sequence-card p{margin:0;font-size:12px;color:#666a76;line-height:1.55}
+.hover-lift{transition:transform .22s ease,box-shadow .22s ease}
+.hover-lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(34,32,56,.08)}
+.hero .btn.primary{box-shadow:0 10px 30px rgba(168,85,247,.20)}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:760px;margin:0 auto;width:100%}
+  .channel-grid{grid-template-columns:1fr}
+  .channel-hero{grid-template-columns:1fr}
+  .channel-sequence{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .navlinks{display:none}
+  .hero h1{font-size:clamp(42px,11vw,60px)}
+  .stats,.persona-grid,.campaign-grid,.calendar,.creator-brief{grid-template-columns:1fr}
+  .match,.promo-route,.channel-actions{grid-template-columns:1fr}
+  .promo-meta{grid-template-columns:1fr 1fr}
+  .frames{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .compare .col:first-child{border-right:0;border-bottom:1px solid #eee}
+  .channel-sequence{grid-template-columns:1fr}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .exec-strip{flex-direction:column;align-items:flex-start}
+  .device-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .device-bar button{white-space:nowrap}
+}
+@media(max-width:430px){
+  body{font-size:15px}
+  .nav{padding:10px 14px}
+  .lang button{padding:6px 8px}
+  .hero{padding-top:118px}
+  .section{padding-left:14px;padding-right:14px}
+  .section h2{font-size:30px}
+  .hero p{font-size:16px}
+  .cta .btn{width:100%;justify-content:center}
+  .promo-meta{grid-template-columns:1fr}
+  .stat{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+
+/* ===== v4: site-wide visual system ===== */
+:root{
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --bg-dark:#08090d;
+  --surface-dark:#111319;
+  --surface-dark-2:#171a22;
+  --text-dark:#f6f7fb;
+  --muted-dark:#b1b5c3;
+  --line-dark:rgba(255,255,255,.13);
+  --bg-light:#f3f5f8;
+  --surface-light:#ffffff;
+  --surface-light-2:#f8f9fb;
+  --text-light:#15171c;
+  --muted-light:#565b67;
+  --line-light:#dfe3e9;
+  --accent-violet:#9257ff;
+  --accent-cyan:#1abed5;
+  --focus:#6a4cff;
+}
+html{font-size:16px;scroll-padding-top:82px}
+body{font-family:var(--font-ui);font-size:clamp(15px,1.02vw,17px);line-height:1.6;letter-spacing:-.006em;background:var(--bg-dark);color:var(--text-dark);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*,*::before,*::after{box-sizing:border-box}
+img,svg{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(106,76,255,.45);outline-offset:3px}
+
+/* global spacing + type scale */
+.nav{padding:14px clamp(16px,4vw,64px);min-height:64px;gap:16px}
+.brand{font-size:clamp(14px,1vw,16px);white-space:nowrap}
+.navlinks{gap:clamp(10px,1.7vw,24px);font-size:clamp(11px,.86vw,14px);align-items:center}
+.lang{flex:0 0 auto}
+.lang button{font-size:12px;min-height:34px}
+.hero{padding:clamp(126px,12vw,178px) clamp(18px,5vw,72px) clamp(64px,8vw,100px)}
+.hero-grid,.wrap{max-width:1240px}
+.hero-grid{gap:clamp(28px,4vw,56px)}
+.eyebrow{font-size:clamp(10px,.75vw,12px);letter-spacing:.14em;line-height:1.3}
+.hero h1{font-size:clamp(42px,6.3vw,84px);line-height:1.01;letter-spacing:-.055em;margin:14px 0 20px;max-width:900px}
+.hero p{font-size:clamp(16px,1.35vw,20px);line-height:1.65;max-width:660px}
+.cta{gap:10px;margin-top:24px}
+.btn{font-size:clamp(13px,.9vw,15px);min-height:44px;padding:11px 17px}
+.mini{font-size:clamp(11px,.82vw,13px);line-height:1.6}
+
+.section{padding:clamp(62px,7vw,98px) clamp(18px,5vw,72px)}
+.section-head{gap:22px;margin-bottom:clamp(24px,2.6vw,34px)}
+.section h2{font-size:clamp(30px,3.35vw,46px);line-height:1.08;letter-spacing:-.045em;margin:7px 0}
+.section p.lead{font-size:clamp(14px,1.15vw,18px);line-height:1.7;max-width:720px}
+.stats{gap:clamp(10px,1.3vw,16px)}
+.stat{padding:clamp(18px,1.8vw,26px);border-radius:clamp(16px,1.7vw,22px)}
+.stat b{font-size:clamp(34px,3.2vw,46px);line-height:1}
+.stat span{font-size:clamp(12px,.9vw,14px);line-height:1.55}
+.callout{font-size:clamp(13px,1vw,15px);line-height:1.7}
+
+/* explicit contrast system for light sections */
+.section.light{background:var(--bg-light);color:var(--text-light)}
+.section.light h2,.section.light h3,.section.light h4,.section.light strong,.section.light b{color:var(--text-light)}
+.section.light p,.section.light li,.section.light span{color:var(--muted-light)}
+.section.light p.lead{color:var(--muted-light)}
+.section.light .eyebrow{color:#6548d8 !important}
+.section.light a{color:#3f34a8}
+.section.light .stat b{color:var(--text-light)}
+.section.light .stat span{color:var(--muted-light)}
+.section.light .persona .tag{color:#624bd4}
+.section.light .persona h3{color:var(--text-light)}
+.section.light .persona .need{color:#4434a0}
+.section.light .stepbtn{color:var(--text-light)}
+.section.light .stepbtn .num{color:#5b49c7}
+.section.light .stepbtn.active{color:#fff}
+.section.light .stepcontent,.section.light .casebox,.section.light .channelcard,.section.light .channel-detail{color:var(--text-light)}
+.section.light .stepcontent p,.section.light .casebox p,.section.light .channelcard p{color:var(--muted-light)}
+.section.light .box h4{color:var(--text-light)}
+.section.light .box p{color:var(--muted-light)}
+.section.light .route-node{color:#454b58;background:#eef0f4}
+.section.light .sequence-card h4{color:var(--text-light)}
+.section.light .sequence-card p{color:#606570}
+
+/* dark sections: guarantee readable contrast */
+.section:not(.light),.footer{background:var(--bg-dark);color:var(--text-dark)}
+.section:not(.light) h2,.section:not(.light) h3,.section:not(.light) h4,.section:not(.light) b,.section:not(.light) strong{color:var(--text-dark)}
+.section:not(.light) p,.section:not(.light) li{color:var(--muted-dark)}
+.section:not(.light) p.lead{color:#b8bcc9}
+.section:not(.light) .eyebrow{color:#caa8ff}
+
+/* cards + component rhythm */
+.persona-grid,.campaign-grid,.channel,.stats,.calendar,.creator-brief{gap:clamp(10px,1.35vw,18px)}
+.persona,.stepcontent,.casebox,.channelcard,.channel-detail{border-color:var(--line-light)}
+.persona{padding:clamp(18px,1.8vw,24px)}
+.persona p,.persona li{font-size:clamp(13px,1vw,15px);line-height:1.65}
+.persona ul{margin-top:12px}
+.need{font-size:clamp(12px,.9vw,14px);line-height:1.5}
+.workflow{gap:clamp(16px,2vw,24px)}
+.stepbtn{min-height:52px;padding:12px 14px;font-size:clamp(13px,1vw,15px);line-height:1.35}
+.stepcontent{padding:clamp(20px,2.2vw,30px)}
+.flowtitle{font-size:clamp(24px,2.4vw,34px);line-height:1.12}
+.match{gap:clamp(12px,1.4vw,18px)}
+.box{padding:clamp(14px,1.4vw,19px)}
+.box h4{font-size:clamp(12px,.9vw,14px)}
+.box p{font-size:clamp(13px,1vw,15px);line-height:1.65}
+.pill,.chip{font-size:clamp(10px,.75vw,12px)}
+
+.campaign-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.camp{min-height:100%;border-color:var(--line-dark)}
+.camp-top{height:clamp(118px,10vw,150px);padding:clamp(15px,1.5vw,20px)}
+.camp-body{padding:clamp(16px,1.5vw,20px)}
+.camp-body h3{font-size:clamp(19px,1.55vw,23px);line-height:1.2}
+.camp-body p{font-size:clamp(13px,1vw,15px);line-height:1.65;color:#b9bdc8}
+
+.channel-grid{grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:clamp(14px,1.8vw,20px)}
+.channel-tabs{gap:8px}
+.channel-tab{min-height:54px;padding:13px 15px;font-size:clamp(13px,.95vw,15px)}
+.channel-tab .meta{font-size:10px}
+.channel-detail{padding:clamp(18px,2.2vw,30px)}
+.channel-detail h3{font-size:clamp(25px,2.45vw,36px);line-height:1.1}
+.channel-detail .summary{font-size:clamp(14px,1.1vw,16px);line-height:1.7}
+.channel-actions{gap:10px}
+.channel-action{padding:clamp(12px,1.3vw,15px)}
+.channel-action b{font-size:10px}
+.channel-action span{font-size:clamp(12px,.9vw,14px);line-height:1.55}
+.reach-board{color:#f4f5f8}
+.reach-board *{color:inherit}
+.device-bar button{font-size:11px;min-height:34px}
+.channel-sequence{gap:10px}
+.sequence-card{padding:clamp(12px,1.2vw,15px)}
+.sequence-card h4{font-size:clamp(13px,1vw,15px);line-height:1.25}
+.sequence-card p{font-size:clamp(11px,.82vw,13px);line-height:1.55}
+
+/* modal contrast */
+.modal-card{color:#f2f4f8;background:#12141a}
+.modal-card h3,.modal-card b{color:#fff}
+.modal-card p{color:#c5c8d3}
+.modal .route{color:#e5e7ef}
+.modal .route b{color:#fff}
+.modal-close{color:#fff}
+
+/* avoid long words / overflow on German */
+.hero p,.section p,.persona h3,.camp-body h3,.channel-detail h3,.flowtitle,.modal h3{overflow-wrap:anywhere}
+
+/* responsive type and spacing */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:820px;width:100%;margin:0 auto}
+  .section-head{align-items:flex-start;flex-direction:column}
+}
+@media (max-width:900px){
+  .stats,.persona-grid,.campaign-grid,.calendar,.creator-brief{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow,.promo-system,.channel-grid{grid-template-columns:1fr}
+  .channel-hero{grid-template-columns:1fr}
+  .promo-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .channel-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navlinks{display:none}
+  .nav{justify-content:space-between}
+}
+@media (max-width:680px){
+  html{scroll-padding-top:68px}
+  .nav{min-height:58px;padding:10px 14px}
+  .brandmark{width:23px;height:23px}
+  .lang button{min-height:32px;padding:6px 8px}
+  .hero{padding-top:108px}
+  .hero h1{font-size:clamp(38px,11vw,54px);line-height:1.02}
+  .hero p{font-size:16px;line-height:1.62}
+  .section{padding:54px 16px}
+  .section h2{font-size:clamp(28px,8vw,36px)}
+  .section p.lead{font-size:14px;line-height:1.65}
+  .stats,.persona-grid,.campaign-grid,.genrow,.match,.promo-meta,.calendar,.creator-brief{grid-template-columns:1fr}
+  .frames{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .compare .col:first-child{border-right:0;border-bottom:1px solid #eee}
+  .promo-route{grid-template-columns:1fr}
+  .channel-actions{grid-template-columns:1fr}
+  .channel-sequence{grid-template-columns:1fr}
+  .footergrid{grid-template-columns:1fr}
+}
+@media (max-width:430px){
+  body{font-size:15px}
+  .hero h1{font-size:clamp(35px,10.8vw,47px)}
+  .hero p{font-size:15px}
+  .section{padding-left:14px;padding-right:14px}
+  .stat{padding:16px}
+  .stat b{font-size:34px}
+  .stepcontent{padding:17px}
+  .stepbtn{font-size:13px}
+  .casehead,.compare .col{padding:15px}
+  .device-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}
+  .device-bar button{white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#top"><span class="brandmark"></span>CapCut <span style="color:#8e91a2;font-weight:600">Design Studio</span></a>
+  <div class="navlinks"><a href="#market" data-i18n="navMarket">Market</a><a href="#workflow" data-i18n="navWorkflow">Workflow</a><a href="#case" data-i18n="navCase">Proof</a><a href="#campaign" data-i18n="navCampaign">Campaign</a><a href="#reach" data-i18n="navReach">Reach</a></div>
+  <div class="lang"><button class="active" data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="eyebrow">PROMOTION CAMPAIGN / SOLO CREATOR</div>
+      <h1 data-i18n-html="heroTitle">一个人做完整内容，<br><span>也可以像一个团队。</span></h1>
+      <p data-i18n="heroSub">YouTube / Instagram 自媒体博主，从选题、脚本、分镜、视觉、包装到封面，往往由一个人完成。Design Studio 的机会，不是再增加一个 AI 工具，而是把这些零散的视觉任务，放回同一个创作工作流。</p>
+      <div class="cta"><a class="btn primary" href="#workflow" data-i18n="heroCta">看完整创作链路 ↓</a><a class="btn ghost" href="https://www.capcut.com/ai-design-home" target="_blank" rel="noreferrer">Try Design Studio ↗</a></div>
+      <div class="mini" data-i18n="heroNote">Campaign idea: 把“一个人的创作负担”，转化成“一个平台的视觉解决方案”。</div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="browser">
+        <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:auto;font-size:11px;color:#777b88">creator / studio</span></div>
+        <div class="browser-body">
+          <div class="mini-prompt" data-i18n="promptDemo">“I’m making a YouTube video about my first marathon. Help me visualize the opening, the training montage and the thumbnail.”</div>
+          <div class="genrow"><div class="gen"></div><div class="gen"></div><div class="gen"></div></div>
+          <div class="scribble" data-i18n="visualTag">SCRIPT → VISUAL → ASSET</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section light" id="market">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" style="color:#6f55d8" data-i18n="marketEyebrow">WHY THIS AUDIENCE</div><h2 data-i18n="marketTitle">不是“创作者”太多，而是<br>一个人承担了太多角色。</h2></div><p class="lead" data-i18n="marketLead">全球约 2.07 亿内容创作者；海外重点市场中，小体量、单人经营、移动创作是最值得切入的 Creator 结构。</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>207M+</b><span data-i18n="s1">2025 全球内容创作者估算规模｜海外 Campaign 聚焦 YouTube / Instagram Creator</span></div>
+      <div class="stat reveal"><b>87%</b><span data-i18n="s2">创作者处于 1–100K 粉丝的小体量区间</span></div>
+      <div class="stat reveal"><b>86%</b><span data-i18n="s3">58% 完全单人 + 28% 单人但外包少量任务</span></div>
+      <div class="stat reveal"><b>72%</b><span data-i18n="s4">创作者经常在移动端完成内容生产；75% 预计明年会做更多移动内容</span></div>
+    </div>
+    <div class="callout reveal" data-i18n-html="marketCallout"><b>Target:</b> 小体量、以 YouTube / Instagram 为主、自己负责账号全部环节的 Solo Creator。<br>他们不是缺“创意”，而是缺一个能把创意一路推进到视觉资产的低摩擦工作流。</div>
+  </div>
+</section>
+
+<section class="section light" id="persona" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" style="color:#6f55d8" data-i18n="personaEyebrow">WHO WE TARGET</div><h2 data-i18n="personaTitle">三个“一个人做账号”的典型样本</h2></div></div>
+    <div class="persona-grid">
+      <article class="persona active reveal"><div class="tag">01 / YOUTUBE</div><h3>Video Essay / Vlog Creator</h3><p data-i18n="p1">脚本和镜头逻辑自己想，拍摄自己完成，后期还要补充特殊画面和 Thumbnail。</p><ul><li data-i18n="p1a">高成本：前期可视化</li><li data-i18n="p1b">高频：Thumbnail / Promo Visual</li><li data-i18n="p1c">痛点：素材散落、多工具切换</li></ul><div class="need" data-i18n="need1">核心需求：把“脚本”尽快变成“可拍的视觉方案”</div></article>
+      <article class="persona reveal"><div class="tag">02 / INSTAGRAM</div><h3>Reels / Lifestyle Creator</h3><p data-i18n="p2">内容频率更高，封面、Reel Cover、Carousel、品牌视觉都要持续产出。</p><ul><li data-i18n="p2a">高成本：每天的小视觉</li><li data-i18n="p2b">高频：封面 / Carousel / Social Post</li><li data-i18n="p2c">痛点：做得快，但很难保持统一</li></ul><div class="need" data-i18n="need2">核心需求：同一内容快速变成多个社交资产</div></article>
+      <article class="persona reveal"><div class="tag">03 / HYBRID</div><h3>Creator → Brand</h3><p data-i18n="p3">已经开始接品牌合作，需要更稳定的视觉体系、更多版本和更强的资产管理。</p><ul><li data-i18n="p3a">高成本：Campaign Visual</li><li data-i18n="p3b">高频：多尺寸、多语言、多 SKU</li><li data-i18n="p3c">痛点：素材复用难、文件越来越乱</li></ul><div class="need" data-i18n="need3">核心需求：个人账号也能有“轻量品牌工作流”</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="workflow">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" style="color:#6f55d8" data-i18n="flowEyebrow">ONE CREATOR / SIX JOBS</div><h2 data-i18n="flowTitle">把创作者每一个动作，<br>逐点对上 Design Studio。</h2></div><p class="lead" data-i18n="flowLead">真正的 promotion 不是告诉他“我们有什么功能”，而是告诉他：<b>你现在卡在哪里？这里刚好可以省掉哪一步？</b></p></div>
+    <div class="workflow reveal">
+      <div class="steps">
+        <button class="stepbtn active" data-step="0"><span class="num">01</span><span data-i18n="st1">脚本 → 分镜</span></button>
+        <button class="stepbtn" data-step="1"><span class="num">02</span><span data-i18n="st2">拍摄前 → 视觉预演</span></button>
+        <button class="stepbtn" data-step="2"><span class="num">03</span><span data-i18n="st3">拍摄后 → 特殊画面</span></button>
+        <button class="stepbtn" data-step="3"><span class="num">04</span><span data-i18n="st4">发布前 → Thumbnail / Cover</span></button>
+        <button class="stepbtn" data-step="4"><span class="num">05</span><span data-i18n="st5">一条内容 → 多平台资产</span></button>
+        <button class="stepbtn" data-step="5"><span class="num">06</span><span data-i18n="st6">长期 → 素材管理 / 复用</span></button>
+      </div>
+      <div class="stepcontent" id="stepContent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="case">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" style="color:#6f55d8" data-i18n="caseEyebrow">REAL CREATOR PROOF</div><h2 data-i18n="caseTitle">用一个真实上线过的脚本，验证“提质增效”。</h2></div><p class="lead" data-i18n="caseLead">这是我之前用于海外短视频传播的内容：Chloe 跑步 / Emma 做蛋糕。现在把同一脚本重新跑一遍，看传统贴图式分镜和 Design Studio 的差别。</p></div>
+    <div class="case reveal">
+      <div class="casebox"><div class="casehead"><b>RUNNING + CAKE</b><div style="color:#747783;font-size:13px;margin-top:5px" data-i18n="caseSub">原始任务：Script → Key Visual Storyboard</div></div><div class="frames"><div class="frame"><span>01 / wake up</span></div><div class="frame"><span>02 / first run</span></div><div class="frame"><span>03 / montage</span></div><div class="frame"><span>04 / comeback</span></div></div><div class="compare"><div class="col"><div style="font-weight:800;margin-bottom:10px" data-i18n="tradTitle">传统贴图</div><div class="sticker"></div><p style="font-size:12px;color:#727582;margin-top:10px" data-i18n="tradText">搜索参考图 → 截图 → 拼贴 → 加箭头 → 加文字 → 修改后重新找素材</p></div><div class="col"><div style="font-weight:800;margin-bottom:10px" data-i18n="dsTitle">Design Studio</div><div class="ai"><div class="aif"></div></div><p style="font-size:12px;color:#727582;margin-top:10px" data-i18n="dsText">脚本输入 → 自然语言沟通 → 生成 → 继续编辑 → 形成连续视觉</p></div></div></div>
+      <div class="casebox" style="padding:24px;background:linear-gradient(145deg,#11131a,#171927)"><div class="eyebrow">WHY IT MATTERS</div><h3 style="font-size:34px;letter-spacing:-.04em;margin:10px 0 18px;color:#fff" data-i18n="proofTitle">不只是“更好看”，而是减少创作者的中间工作。</h3><div style="display:grid;gap:12px"><div class="box new"><h4 data-i18n="q1">视觉预演更早</h4><p data-i18n="q1p">在真正拍摄前，先看到镜头大概长什么样，减少“拍完才发现不对”的风险。</p></div><div class="box new"><h4 data-i18n="q2">修改成本更低</h4><p data-i18n="q2p">不是重新找图，而是在已有结果上继续沟通和调整。</p></div><div class="box new"><h4 data-i18n="q3">资产从一张变成一套</h4><p data-i18n="q3p">同一主题继续做 Cover、Post、Promo，减少每个平台重新开始。</p></div><div class="box new"><h4 data-i18n="q4">更适合 Solo Creator</h4><p data-i18n="q4p">不要求先成为设计师，再开始做视觉。</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="campaign">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" data-i18n="campEyebrow">PROMOTION SYSTEM</div><h2 data-i18n="campTitle">不要“投广告”，要进入创作者的工作流。</h2></div><p class="lead" data-i18n="campLead">触达方式应该跟他们的动作一致：搜索教程、看别人的工作流、抄模板、刷案例、参加挑战、关注同赛道 Creator。</p></div>
+    <div class="campaign-grid">
+      <article class="camp reveal" data-camp="0"><div class="camp-top"><div class="camp-icon">01</div><div style="font-size:12px;color:#8d90a0">PAIN</div></div><div class="camp-body"><h3 data-i18n="c1">Pain-first Shorts</h3><p data-i18n="c1p">15–30 秒短视频，直接演示“一个人做账号到底要做多少视觉工作”。</p><div class="chips"><span class="chip">IG Reels</span><span class="chip">YT Shorts</span><span class="chip">Meta Ads</span></div></div></article>
+      <article class="camp reveal" data-camp="1"><div class="camp-top"><div class="camp-icon">02</div><div style="font-size:12px;color:#8d90a0">SEARCH</div></div><div class="camp-body"><h3 data-i18n="c2">Creator Workflow SEO</h3><p data-i18n="c2p">围绕“how to storyboard a YouTube video / how to make thumbnails / how to visualize a reel”做长尾搜索教程。</p><div class="chips"><span class="chip">YouTube Search</span><span class="chip">Blog</span><span class="chip">Reddit</span></div></div></article>
+      <article class="camp reveal" data-camp="2"><div class="camp-top"><div class="camp-icon">03</div><div style="font-size:12px;color:#8d90a0">PROOF</div></div><div class="camp-body"><h3 data-i18n="c3">Creator Case Series</h3><p data-i18n="c3p">邀请真实 YouTuber / IG Creator，把自己的脚本、分镜、封面前后对比公开出来。</p><div class="chips"><span class="chip">KOL</span><span class="chip">UGC</span><span class="chip">Case Study</span></div></div></article>
+      <article class="camp reveal" data-camp="3"><div class="camp-top"><div class="camp-icon">04</div><div style="font-size:12px;color:#8d90a0">TOOL</div></div><div class="camp-body"><h3 data-i18n="c4">“Fix My Workflow”</h3><p data-i18n="c4p">创作者提交真实工作流，CapCut 直接帮他把其中一个视觉环节改得更快。</p><div class="chips"><span class="chip">Live</span><span class="chip">Duet</span><span class="chip">Community</span></div></div></article>
+      <article class="camp reveal" data-camp="4"><div class="camp-top"><div class="camp-icon">05</div><div style="font-size:12px;color:#8d90a0">TEMPLATE</div></div><div class="camp-body"><h3 data-i18n="c5">Creator Template Drops</h3><p data-i18n="c5p">按内容类型持续掉落：Vlog、Video Essay、Beauty、Gaming、Tech、Travel 等模板。</p><div class="chips"><span class="chip">Template Hub</span><span class="chip">Save & Remix</span></div></div></article>
+      <article class="camp reveal" data-camp="5"><div class="camp-top"><div class="camp-icon">06</div><div style="font-size:12px;color:#8d90a0">RETENTION</div></div><div class="camp-body"><h3 data-i18n="c6">From 1 Video → 7 Assets</h3><p data-i18n="c6p">用同一个内容主题演示：Storyboard、Thumbnail、Cover、Post、Promo、系列模板如何被连续复用。</p><div class="chips"><span class="chip">Cross-platform</span><span class="chip">Asset Reuse</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="promotion-system" style="padding-top:30px">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow" data-i18n="promoEyebrow">PROMOTION SYSTEM / EXECUTION</div><h2 data-i18n-html="promoTitle">从第一次看到痛点，<br><span style="background:linear-gradient(90deg,#c084fc,#67e8f9);-webkit-background-clip:text;color:transparent">到真正开始使用。</span></h2></div><p class="lead" data-i18n="promoLead">围绕 Creator Journey 建立完整链路：痛点拉新 → 工作流证明 → 真实试用 → 内容复用。</p></div>
+    <div class="promo-system">
+      <div class="promo-tabs">
+        <button class="promo-tab active" data-promo="0"><strong data-i18n="pt0">01 / TRIGGER</strong><span data-i18n="pt0s">先让他意识到问题</span></button>
+        <button class="promo-tab" data-promo="1"><strong data-i18n="pt1">02 / PROVE</strong><span data-i18n="pt1s">再让他看到结果</span></button>
+        <button class="promo-tab" data-promo="2"><strong data-i18n="pt2">03 / CONVERT</strong><span data-i18n="pt2s">把兴趣变成一次试用</span></button>
+        <button class="promo-tab" data-promo="3"><strong data-i18n="pt3">04 / RETAIN</strong><span data-i18n="pt3s">让一次内容变成长期习惯</span></button>
+      </div>
+      <div class="promo-detail" id="promoDetail"></div>
+    </div>
+    <div class="creator-brief">
+      <div class="box reveal"><h4 data-i18n="brief1">Creator Brief</h4><p data-i18n="brief1p">每个 KOL 不讲功能大全，只完成一个真实任务：拿自己的脚本，在 10 分钟内做出一个视觉结果。</p></div>
+      <div class="box reveal"><h4 data-i18n="brief2">Content Rule</h4><p data-i18n="brief2p">每条传播素材都必须出现原始工作流与新工作流的差异，结果优先于功能说明。</p></div>
+      <div class="box reveal"><h4 data-i18n="brief3">Measurement</h4><p data-i18n="brief3p">用可追踪动作判断效果：Watch → Click → Try → Create → Remix → Return。</p></div>
+    </div>
+    <div class="calendar">
+      <div class="week reveal"><div class="wk" data-i18n="wk1">WEEK 01</div><h4 data-i18n="wk1h">制造共同痛点</h4><p data-i18n="wk1p">发布 3–5 条 Pain-first Shorts；每条只解决一个视觉任务。</p></div>
+      <div class="week reveal"><div class="wk" data-i18n="wk2">WEEK 02</div><h4 data-i18n="wk2h">让 Creator 证明</h4><p data-i18n="wk2p">KOL 发布自己的 Script → Visual → Thumbnail 真实过程。</p></div>
+      <div class="week reveal"><div class="wk" data-i18n="wk3">WEEK 03</div><h4 data-i18n="wk3h">推动第一次使用</h4><p data-i18n="wk3p">开放 #FromScriptToVisual；模板、Prompt、素材直接可拿走。</p></div>
+      <div class="week reveal"><div class="wk" data-i18n="wk4">WEEK 04</div><h4 data-i18n="wk4h">把一次使用变成复用</h4><p data-i18n="wk4p">邀请 Creator 展示同一内容如何继续生成 Cover、Post 和下一条内容。</p></div>
+    </div>
+    <div class="exec-strip reveal"><div><b data-i18n="execTitle">核心增长闭环：Pain → Proof → Trial → Output → Share → New Creator</b><br><span data-i18n="execSub">每一个传播动作都必须把用户送到下一步，而不是只追求播放量。</span></div><span data-i18n="execMetric">核心指标：CTR / Trial Start / First Output / Template Remix / 7-day Return</span></div>
+  </div>
+</section>
+
+
+<section class="section light" id="reach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow" style="color:#6f55d8" data-i18n="channelEyebrow">WHERE TO REACH THEM</div>
+        <h2 data-i18n="channelTitle">不要只买流量，要买创作者的下一步。</h2>
+      </div>
+      <p class="lead" data-i18n="channelLead">不同平台承接不同动作：YouTube 负责搜索与深度理解，Instagram 负责发现与模仿，社区负责信任，KOL 负责示范与转介绍。</p>
+    </div>
+
+    <div class="device-bar reveal" aria-label="device view">
+      <button class="active" data-device="desktop">Desktop</button>
+      <button data-device="tablet">Tablet</button>
+      <button data-device="mobile">Mobile</button>
+    </div>
+
+    <div class="channel-grid reveal">
+      <div class="channel-tabs" id="channelTabs">
+        <button class="channel-tab active" data-channel="youtube"><span><b>YouTube</b><small class="meta">SEARCH + LONG FORM</small></span><span>01</span></button>
+        <button class="channel-tab" data-channel="instagram"><span><b>Instagram</b><small class="meta">DISCOVERY + REMIX</small></span><span>02</span></button>
+        <button class="channel-tab" data-channel="community"><span><b>Communities</b><small class="meta">TRUST + FEEDBACK</small></span><span>03</span></button>
+        <button class="channel-tab" data-channel="kol"><span><b>Creator KOL</b><small class="meta">PROOF + REFERRAL</small></span><span>04</span></button>
+      </div>
+
+      <div class="channel-detail" id="channelDetail">
+        <div class="channel-hero">
+          <div>
+            <div class="eyebrow" id="reachEyebrow">YOUTUBE / SEARCH</div>
+            <h3 id="reachTitle">让 Creator 在“解决问题”的时候遇见 CapCut。</h3>
+            <p class="summary" id="reachSummary">围绕真实创作任务做搜索型内容：How to storyboard a YouTube video、How to make a thumbnail、How to visualize a video idea。</p>
+            <div class="channel-route" id="reachRoute">
+              <span class="route-node">Search</span><span class="route-node">Tutorial</span><span class="route-node">Proof</span><span class="route-node">Trial</span>
+            </div>
+          </div>
+          <div class="reach-board">
+            <div class="board-title"><b id="reachBoardTitle">Creator action chain</b><span id="reachBoardSub">Search → Solve → Try</span></div>
+            <div class="reach-meter"><i id="reachMeter" style="width:88%"></i></div>
+            <div class="channel-note" id="reachNote">重点不是曝光量，而是让搜索结果直接落到一个可复制的工作流。</div>
+          </div>
+        </div>
+
+        <div class="channel-actions" id="channelActions"></div>
+        <div class="channel-sequence" id="channelSequence"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="padding-bottom:100px">
+  <div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow">CAMPAIGN IDEA</div><h2 data-i18n="endTitle">从“一个人做账号”，<br><span style="background:linear-gradient(90deg,#c084fc,#67e8f9);-webkit-background-clip:text;color:transparent">变成“一个人的视觉团队”。</span></h2></div><p class="lead" data-i18n="endLead">让 Creator 第一次接触 Design Studio，不是因为“AI 很酷”，而是因为它刚好替他完成今天最麻烦的那一步。</p></div>
+    <div class="callout reveal" style="font-size:18px" data-i18n-html="endCallout"><b>Campaign CTA:</b> “Show us your workflow.”<br>提交你的下一条视频脚本，CapCut 帮你把其中一个视觉环节做掉。</div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footergrid"><div><div class="brand"><span class="brandmark"></span>CapCut Design Studio</div><p class="mini" data-i18n="foot1">User-observation-based campaign concept. Campaign focus: overseas YouTube / Instagram solo creators.</p></div><div class="sources"><b data-i18n="sourceTitle">Sources</b><br><a href="https://corporate.visa.com/en/solutions/commercial-solutions/knowledge-hub/2025-visa-creators-report.html" target="_blank">Visa 2025 Creator Report — ~207M global creators</a><br><a href="https://www.creatoriq.com/hubfs/TheStateofCreatorMarketing2024-2025_Pr.pdf" target="_blank">CreatorIQ State of Creator Marketing 2024–2025 — 58% solo / 28% solo + outsourced</a><br><a href="https://www.articore.com/DownloadFile.axd?file=%2FReport%2FComNews%2F20241024%2F02870800.pdf" target="_blank">Articore State of the Creator Economy — 87% small creators (1–100K)</a><br><a href="https://news.adobe.com/news/2025/10/adobe-max-2025-creators-survey" target="_blank">Adobe Creators' Toolkit 2025 — mobile + GenAI adoption</a><br><a href="https://www.iab.com/wp-content/uploads/2025/11/IAB_Creator_Ad_Spend_and_Strategy_Report_2025.pdf" target="_blank">IAB Creator Ad Spend & Strategy Report 2025 — $37B US creator ad spend</a></div></div></footer>
+
+<div class="modal" id="modal"><div class="modal-card"><button class="modal-close" id="close">×</button><div class="eyebrow">CAMPAIGN PLAY</div><h3 id="modalTitle">Campaign</h3><p id="modalText"></p><div class="route"><b id="modalRoute"></b></div></div></div>
+<script>
+const content={
+zh:{
+navMarket:'Market',navWorkflow:'Workflow',navCase:'Proof',navCampaign:'Campaign',navReach:'Reach',eyebrow:'PROMOTION CAMPAIGN / SOLO CREATOR',heroTitle:'一个人做完整内容，<br><span>也可以像一个团队。</span>',heroSub:'YouTube / Instagram 自媒体博主，从选题、脚本、分镜、视觉、包装到封面，往往由一个人完成。Design Studio 的机会，不是再增加一个 AI 工具，而是把这些零散的视觉任务，放回同一个创作工作流。',heroCta:'看完整创作链路 ↓',heroNote:'Campaign idea: 把“一个人的创作负担”，转化成“一个平台的视觉解决方案”。',promptDemo:'“I’m making a YouTube video about my first marathon. Help me visualize the opening, the training montage and the thumbnail.”',visualTag:'SCRIPT → VISUAL → ASSET',marketEyebrow:'WHY THIS AUDIENCE',marketTitle:'不是“创作者”太多，而是<br>一个人承担了太多角色。',marketLead:'全球约 2.07 亿内容创作者；海外重点市场中，小体量、单人经营、移动创作是最值得切入的 Creator 结构。',s1:'2025 全球内容创作者估算规模｜海外 Campaign 聚焦 YouTube / Instagram Creator',s2:'创作者处于 1–100K 粉丝的小体量区间',s3:'58% 完全单人 + 28% 单人但外包少量任务',s4:'创作者经常在移动端完成内容生产；75% 预计明年会做更多移动内容',marketCallout:'<b>Target:</b> 小体量、以 YouTube / Instagram 为主、自己负责账号全部环节的 Solo Creator。<br>他们不是缺“创意”，而是缺一个能把创意一路推进到视觉资产的低摩擦工作流。',personaEyebrow:'WHO WE TARGET',personaTitle:'三个“一个人做账号”的典型样本',p1:'脚本和镜头逻辑自己想，拍摄自己完成，后期还要补充特殊画面和 Thumbnail。',p1a:'高成本：前期可视化',p1b:'高频：Thumbnail / Promo Visual',p1c:'痛点：素材散落、多工具切换',need1:'核心需求：把“脚本”尽快变成“可拍的视觉方案”',p2:'内容频率更高，封面、Reel Cover、Carousel、品牌视觉都要持续产出。',p2a:'高成本：每天的小视觉',p2b:'高频：封面 / Carousel / Social Post',p2c:'痛点：做得快，但很难保持统一',need2:'核心需求：同一内容快速变成多个社交资产',p3:'已经开始接品牌合作，需要更稳定的视觉体系、更多版本和更强的资产管理。',p3a:'高成本：Campaign Visual',p3b:'高频：多尺寸、多语言、多 SKU',p3c:'痛点：素材复用难、文件越来越乱',need3:'核心需求：个人账号也能有“轻量品牌工作流”',flowEyebrow:'ONE CREATOR / SIX JOBS',flowTitle:'把创作者每一个动作，<br>逐点对上 Design Studio。',flowLead:'真正的 promotion 不是告诉他“我们有什么功能”，而是告诉他：<b>你现在卡在哪里？这里刚好可以省掉哪一步？</b>',st1:'脚本 → 分镜',st2:'拍摄前 → 视觉预演',st3:'拍摄后 → 特殊画面',st4:'发布前 → Thumbnail / Cover',st5:'一条内容 → 多平台资产',st6:'长期 → 素材管理 / 复用',caseEyebrow:'REAL CREATOR PROOF',caseTitle:'用一个真实上线过的脚本，验证“提质增效”。',caseLead:'这是我之前用于海外短视频传播的内容：Chloe 跑步 / Emma 做蛋糕。现在把同一脚本重新跑一遍，看传统贴图式分镜和 Design Studio 的差别。',caseSub:'原始任务：Script → Key Visual Storyboard',tradTitle:'传统贴图',tradText:'搜索参考图 → 截图 → 拼贴 → 加箭头 → 加文字 → 修改后重新找素材',dsTitle:'Design Studio',dsText:'脚本输入 → 自然语言沟通 → 生成 → 继续编辑 → 形成连续视觉',proofTitle:'不只是“更好看”，而是减少创作者的中间工作。',q1:'视觉预演更早',q1p:'在真正拍摄前，先看到镜头大概长什么样，减少“拍完才发现不对”的风险。',q2:'修改成本更低',q2p:'不是重新找图，而是在已有结果上继续沟通和调整。',q3:'资产从一张变成一套',q3p:'同一主题继续做 Cover、Post、Promo，减少每个平台重新开始。',q4:'更适合 Solo Creator',q4p:'不要求先成为设计师，再开始做视觉。',campEyebrow:'PROMOTION SYSTEM',campTitle:'不要“投广告”，要进入创作者的工作流。',campLead:'触达方式应该跟他们的动作一致：搜索教程、看别人的工作流、抄模板、刷案例、参加挑战、关注同赛道 Creator。',c1:'Pain-first Shorts',c1p:'15–30 秒短视频，直接演示“一个人做账号到底要做多少视觉工作”。',c2:'Creator Workflow SEO',c2p:'围绕“how to storyboard a YouTube video / how to make thumbnails / how to visualize a reel”做长尾搜索教程。',c3:'Creator Case Series',c3p:'邀请真实 YouTuber / IG Creator，把自己的脚本、分镜、封面前后对比公开出来。',c4:'“Fix My Workflow”',c4p:'创作者提交真实工作流，CapCut 直接帮他把其中一个视觉环节改得更快。',c5:'Creator Template Drops',c5p:'按内容类型持续掉落：Vlog、Video Essay、Beauty、Gaming、Tech、Travel 等模板。',c6:'From 1 Video → 7 Assets',c6p:'用同一个内容主题演示：Storyboard、Thumbnail、Cover、Post、Promo、系列模板如何被连续复用。',channelEyebrow:'WHERE TO REACH THEM',channelTitle:'不要只买流量，要买创作者的下一步。',channelLead:'不同平台承接不同动作：YouTube 负责搜索与深度理解，Instagram 负责发现与模仿，社区负责信任，KOL 负责示范与转介绍。',ch1:'不是只买 Top Creator。优先投“教程型、工作流型、工具测评型”频道，让功能自然出现在创作流程里。',ch1r:'Search → How-to → Creator proof → CTA',ch2:'Reels 负责制造痛点和结果差；Carousel 负责做“前后对比”；Stories 负责引导试用。',ch2r:'Reel Hook → Carousel Proof → Story Swipe-up',ch3:'Reddit、Discord、Creator Newsletter、工具型社区，比传统泛媒体更容易形成真实口碑。',ch3r:'Pain discussion → Workflow reply → Template / Trial',ch4:'优先找 10K–100K 的中小 Creator，他们自己经历“一个人做账号”的痛点，最容易讲出真实案例。',ch4r:'Own workflow → Live demo → Before/After → Referral',promoEyebrow:'PROMOTION SYSTEM / EXECUTION',promoTitle:'让 Creator 在做内容时遇见 CapCut。',promoLead:'Campaign 不做一次性曝光，而做一条 Creator Journey：痛点拉新、案例证明、挑战转化、资产复用。',pt0:'01 / TRIGGER',pt0s:'先让他意识到问题',pt1:'02 / PROVE',pt1s:'再让他看到结果',pt2:'03 / CONVERT',pt2s:'把兴趣变成一次试用',pt3:'04 / RETAIN',pt3s:'让一次内容变成长期习惯',brief1:'Creator Brief',brief1p:'每个 KOL 只完成一个真实任务：拿自己的脚本，在 10 分钟内做出一个视觉结果。',brief2:'Content Rule',brief2p:'每条内容都必须展示原工作流与新工作流的差异，结果先于功能说明。',brief3:'Measurement',brief3p:'只追踪真实动作：Watch → Click → Try → Create → Remix → Return。',wk1:'WEEK 01',wk1h:'制造共同痛点',wk1p:'发布 3–5 条 Pain-first Shorts；每条只解决一个视觉任务。',wk2:'WEEK 02',wk2h:'让 Creator 证明',wk2p:'KOL 发布自己的 Script → Visual → Thumbnail 真实过程。',wk3:'WEEK 03',wk3h:'推动第一次使用',wk3p:'开放 #FromScriptToVisual；模板、Prompt、素材直接可拿走。',wk4:'WEEK 04',wk4h:'把一次使用变成复用',wk4p:'展示同一内容如何继续生成 Cover、Post 和下一条内容。',execTitle:'核心增长闭环：Pain → Proof → Trial → Output → Share → New Creator',execSub:'每个传播动作都要把用户送到下一步，而不是只追求播放量。',execMetric:'指标：CTR / Trial Start / First Output / Template Remix / 7-day Return',endTitle:'从“一个人做账号”，<br><span style="background:linear-gradient(90deg,#c084fc,#67e8f9);-webkit-background-clip:text;color:transparent">变成“一个人的视觉团队”。</span>',endLead:'让 Creator 第一次接触 Design Studio，不是因为“AI 很酷”，而是因为它刚好替他完成今天最麻烦的那一步。',endCallout:'<b>Campaign CTA:</b> “Show us your workflow.”<br>提交你的下一条视频脚本，CapCut 帮你把其中一个视觉环节做掉。',foot1:'User-observation-based campaign concept. Campaign focus: overseas YouTube / Instagram solo creators.',sourceTitle:'Sources'},
+en:{
+navMarket:'Market',navWorkflow:'Workflow',navCase:'Proof',navCampaign:'Campaign',navReach:'Reach',eyebrow:'PROMOTION CAMPAIGN / SOLO CREATOR',heroTitle:'One person runs the whole channel.<br><span>It can still feel like a team.</span>',heroSub:'For YouTube and Instagram creators, scripting, shot planning, visual development, packaging and thumbnails often sit on one person. Design Studio can turn those scattered visual jobs into one connected workflow.',heroCta:'See the creator workflow ↓',heroNote:'Campaign idea: Turn “solo creator workload” into “one visual workflow”.',promptDemo:'“I’m making a YouTube video about my first marathon. Help me visualize the opening, the training montage and the thumbnail.”',visualTag:'SCRIPT → VISUAL → ASSET',marketEyebrow:'WHY THIS AUDIENCE',marketTitle:'The opportunity is not “more creators”.<br>It is <b>more jobs per creator.</b>',marketLead:'The overseas opportunity is concentrated in small, solo and mobile-first creators who handle most of the channel themselves.',s1:'~207M creators worldwide in 2025; campaign focus: YouTube / Instagram',s2:'87% are small creators with 1–100K followers',s3:'86% are solo or solo with limited outsourcing',s4:'72% frequently create on mobile; 75% expect more mobile creation next year',marketCallout:'<b>Target:</b> Small-to-mid YouTube / Instagram creators who plan, produce and publish their own channels.<br>The problem is not a lack of ideas. It is the amount of visual work between an idea and a published post.',personaEyebrow:'WHO WE TARGET',personaTitle:'Three “one-person media company” profiles',p1:'They write the story, shoot it, then still need extra visuals, effects and a thumbnail.',p1a:'High cost: pre-visualization',p1b:'High frequency: thumbnails / promo visuals',p1c:'Pain: scattered assets and tool switching',need1:'Need: turn a script into something shootable',p2:'High publishing cadence. Covers, Reels, Carousels and visual identity must keep coming.',p2a:'High cost: daily visual tasks',p2b:'High frequency: covers / carousels / social posts',p2c:'Pain: speed can break consistency',need2:'Need: turn one idea into multiple social assets',p3:'They are starting to work with brands and need a repeatable visual system.',p3a:'High cost: campaign visual',p3b:'High frequency: variants / languages / SKUs',p3c:'Pain: reuse and retrieval become messy',need3:'Need: a lightweight brand workflow for a solo creator',flowEyebrow:'ONE CREATOR / SIX JOBS',flowTitle:'Map every creator action<br>to a Design Studio job.',flowLead:'Do not sell “features”. Sell the step they can remove from their current workflow.',st1:'Script → Storyboard',st2:'Before shooting → Visualize',st3:'After shooting → Special visuals',st4:'Before publishing → Thumbnail / Cover',st5:'One video → Multi-platform assets',st6:'Long-term → Manage & reuse assets',caseEyebrow:'REAL CREATOR PROOF',caseTitle:'Use a real published story to prove the lift.',caseLead:'My real overseas short-form story: Chloe running / Emma baking. Re-run the same script and compare a sticker-style board with Design Studio.',caseSub:'Original task: Script → Key Visual Storyboard',tradTitle:'Sticker board',tradText:'Search references → screenshot → collage → arrows → notes → search again after changes',dsTitle:'Design Studio',dsText:'Script → natural-language iteration → generate → keep editing → continuous visual story',proofTitle:'It is not only “prettier”. It removes the middle work.',q1:'Visualize earlier',q1p:'See the shot before the shoot, reducing late discovery of visual problems.',q2:'Iterate without restarting',q2p:'Keep editing the result instead of rebuilding the reference board.',q3:'Turn one idea into an asset set',q3p:'Continue from one theme into covers, posts and promos.',q4:'Fits solo creators',q4p:'You do not need to become a designer before you can design.',campEyebrow:'PROMOTION SYSTEM',campTitle:'Do not interrupt the workflow. Enter it.',campLead:'Creators discover tools through search, workflow videos, peer examples, templates and creator communities.',c1:'Pain-first Shorts',c1p:'15–30s videos that show how many visual jobs sit inside one creator’s “simple” video.',c2:'Creator Workflow SEO',c2p:'Long-tail tutorials around storyboarding a YouTube video, making thumbnails and visualizing Reels.',c3:'Creator Case Series',c3p:'Real YouTube / IG creators publish their script, storyboard and thumbnail before/after.',c4:'Fix My Workflow',c4p:'Creators submit a real workflow; CapCut removes one painful visual step live.',c5:'Creator Template Drops',c5p:'Recurring template drops by niche: Vlog, Video Essay, Beauty, Gaming, Tech, Travel.',c6:'From 1 Video → 7 Assets',c6p:'Show how one topic can become storyboard, thumbnail, cover, post, promo and a repeatable template.',channelEyebrow:'WHERE TO REACH THEM',channelTitle:'Buy the next creator action, not just reach.',channelLead:'Each platform plays a different role: YouTube for search and depth, Instagram for discovery and imitation, communities for trust, KOLs for proof and referral.',ch1:'Do not only buy top creators. Prioritize tutorial, workflow and tool-review channels so the product appears inside the process.',ch1r:'Search → How-to → Creator proof → CTA',ch2:'Reels create the pain and the result; Carousels show the before/after; Stories drive trial.',ch2r:'Reel Hook → Carousel Proof → Story Swipe-up',ch3:'Reddit, Discord, creator newsletters and tool communities can build more authentic product proof than broad media.',ch3r:'Pain discussion → Workflow reply → Template / Trial',ch4:'Prioritize 10K–100K creators who live the “one-person channel” pain and can show it honestly.',ch4r:'Own workflow → Live demo → Before/After → Referral',promoEyebrow:'PROMOTION SYSTEM / EXECUTION',promoTitle:'Meet the Creator while they are creating.',promoLead:'Do not buy one-off reach. Build a Creator Journey: pain creates demand, proof builds trust, challenges drive trial, reuse drives retention.',pt0:'01 / TRIGGER',pt0s:'Make the pain visible',pt1:'02 / PROVE',pt1s:'Show the result',pt2:'03 / CONVERT',pt2s:'Turn interest into a trial',pt3:'04 / RETAIN',pt3s:'Turn one use into a habit',brief1:'Creator Brief',brief1p:'Each KOL completes one real task: bring their own script and make one visual output in 10 minutes.',brief2:'Content Rule',brief2p:'Every asset must show old workflow vs new workflow. Outcome first, feature list second.',brief3:'Measurement',brief3p:'Track actions: Watch → Click → Try → Create → Remix → Return.',wk1:'WEEK 01',wk1h:'Create the shared pain',wk1p:'Publish 3–5 Pain-first Shorts; each one solves one visual job.',wk2:'WEEK 02',wk2h:'Let creators prove it',wk2p:'KOLs publish their real Script → Visual → Thumbnail workflow.',wk3:'WEEK 03',wk3h:'Drive first use',wk3p:'Launch #FromScriptToVisual with templates, prompt starters and reusable assets.',wk4:'WEEK 04',wk4h:'Turn use into reuse',wk4p:'Show the same topic becoming a cover, post and the next asset.',execTitle:'Growth loop: Pain → Proof → Trial → Output → Share → New Creator',execSub:'Every touchpoint should move the user to the next action, not just earn views.',execMetric:'KPIs: CTR / Trial Start / First Output / Template Remix / 7-day Return',endTitle:'Turn “one person runs the channel”<br><span style="background:linear-gradient(90deg,#c084fc,#67e8f9);-webkit-background-clip:text;color:transparent">into “one person has a visual team”.</span>',endLead:'The first reason to try Design Studio should not be “AI is cool”. It should be: it solved today’s most annoying visual step.',endCallout:'<b>Campaign CTA:</b> “Show us your workflow.”<br>Submit your next video script; CapCut helps remove one visual bottleneck.',foot1:'User-observation-based campaign concept. Focus: overseas YouTube / Instagram solo creators.',sourceTitle:'Sources'},
+de:{
+navMarket:'Markt',navWorkflow:'Workflow',navCase:'Proof',navCampaign:'Kampagne',navReach:'Reach',eyebrow:'PROMOTION CAMPAIGN / SOLO CREATOR',heroTitle:'Eine Person macht den ganzen Kanal.<br><span>Es kann sich trotzdem wie ein Team anfühlen.</span>',heroSub:'Für YouTube- und Instagram-Creator liegen Konzept, Skript, Shot-Planung, Visuals, Packaging und Thumbnails oft bei einer Person. Design Studio kann diese verstreuten visuellen Aufgaben in einen zusammenhängenden Workflow bringen.',heroCta:'Creator-Workflow ansehen ↓',heroNote:'Kampagnenidee: Aus „Solo-Creator-Last“ wird „ein visueller Workflow“.',promptDemo:'“I’m making a YouTube video about my first marathon. Help me visualize the opening, the training montage and the thumbnail.”',visualTag:'SCRIPT → VISUAL → ASSET',marketEyebrow:'WARUM DIESE ZIELGRUPPE',marketTitle:'Die Chance sind nicht nur „mehr Creator“.<br>Sondern <b>mehr Jobs pro Creator.</b>',marketLead:'Rund 207 Mio. Creator weltweit; in den relevanten Auslandsmärkten sind kleine, solo arbeitende und mobile-first Creator der attraktivste Einstieg.',s1:'~207 Mio. Creator weltweit 2025; Kampagnenfokus: YouTube / Instagram',s2:'87% sind kleinere Creator mit 1–100K Followern',s3:'86% arbeiten allein oder allein mit begrenztem Outsourcing',s4:'72% erstellen häufig mobil; 75% erwarten im nächsten Jahr mehr Mobile Creation',marketCallout:'<b>Target:</b> Kleine und mittlere YouTube-/Instagram-Creator, die ihren Kanal selbst planen, produzieren und veröffentlichen.<br>Das Problem ist nicht die Ideenfindung. Es ist die visuelle Arbeit zwischen Idee und Veröffentlichung.',personaEyebrow:'WEN WIR ANSPRECHEN',personaTitle:'Drei „One-Person-Media-Company“-Profile',p1:'Sie schreiben die Story, filmen selbst und brauchen danach zusätzliche Visuals, Effekte und ein Thumbnail.',p1a:'Hoher Aufwand: Pre-Visualisierung',p1b:'Hohe Frequenz: Thumbnails / Promo-Visuals',p1c:'Pain: verstreute Assets und Tool-Wechsel',need1:'Need: Skript schnell in eine drehbare Visualisierung übersetzen',p2:'Hohe Publishing-Frequenz. Covers, Reels, Carousels und Visual Identity müssen laufend entstehen.',p2a:'Hoher Aufwand: tägliche Visuals',p2b:'Hohe Frequenz: Covers / Carousels / Social Posts',p2c:'Pain: Tempo kann Konsistenz brechen',need2:'Need: aus einer Idee mehrere Social Assets machen',p3:'Sie arbeiten bereits mit Marken und brauchen ein wiederholbares visuelles System.',p3a:'Hoher Aufwand: Campaign Visuals',p3b:'Hohe Frequenz: Varianten / Sprachen / SKUs',p3c:'Pain: Wiederverwendung und Auffindbarkeit werden unübersichtlich',need3:'Need: ein leichtes Brand-Workflow-Modell für Solo-Creator',flowEyebrow:'ONE CREATOR / SIX JOBS',flowTitle:'Jede Creator-Aktion<br>mit einem Design-Studio-Job verbinden.',flowLead:'Nicht Features verkaufen. Verkaufe die Arbeitsschritte, die im bestehenden Workflow wegfallen.',st1:'Skript → Storyboard',st2:'Vor dem Dreh → Visualisieren',st3:'Nach dem Dreh → Special Visuals',st4:'Vor dem Publishing → Thumbnail / Cover',st5:'Ein Video → Multi-Platform Assets',st6:'Langfristig → Assets verwalten & wiederverwenden',caseEyebrow:'REAL CREATOR PROOF',caseTitle:'Ein reales, veröffentlichtes Storyboard als Proof.',caseLead:'Mein reales Overseas-Short-Form-Storytelling: Chloe beim Laufen / Emma beim Backen. Dasselbe Skript erneut ausführen und Sticker-Board gegen Design Studio vergleichen.',caseSub:'Originalaufgabe: Script → Key Visual Storyboard',tradTitle:'Sticker-Board',tradText:'Referenzen suchen → Screenshots → Collage → Pfeile → Notizen → nach Änderungen erneut suchen',dsTitle:'Design Studio',dsText:'Skript → natürliche Sprache → generieren → weiter editieren → zusammenhängende Visual Story',proofTitle:'Nicht nur „schöner“. Vor allem weniger Zwischenarbeit.',q1:'Früher visualisieren',q1p:'Den Shot vor dem Dreh sehen und visuelle Probleme früher entdecken.',q2:'Weiterarbeiten statt neu anfangen',q2p:'Das Ergebnis weiterbearbeiten statt das Referenzboard neu zu bauen.',q3:'Aus einer Idee ein Asset-Set machen',q3p:'Aus einem Thema Cover, Posts und Promos weiterentwickeln.',q4:'Für Solo-Creator geeignet',q4p:'Man muss nicht erst Designer werden, um visuell zu arbeiten.',campEyebrow:'PROMOTION SYSTEM',campTitle:'Nicht den Workflow unterbrechen. In ihn hineingehen.',campLead:'Creator entdecken Tools über Suche, Workflow-Videos, Peer-Beispiele, Templates und Creator-Communities.',c1:'Pain-first Shorts',c1p:'15–30s-Videos, die zeigen, wie viele visuelle Jobs in einem vermeintlich einfachen Creator-Video stecken.',c2:'Creator Workflow SEO',c2p:'Long-tail-Tutorials zu Storyboards für YouTube, Thumbnails und Visualisierung von Reels.',c3:'Creator Case Series',c3p:'Echte YouTube-/IG-Creator zeigen Skript, Storyboard und Thumbnail im Vorher/Nachher.',c4:'Fix My Workflow',c4p:'Creator schicken einen echten Workflow; CapCut entfernt live einen visuellen Pain Point.',c5:'Creator Template Drops',c5p:'Regelmäßige Template-Drops nach Nische: Vlog, Video Essay, Beauty, Gaming, Tech, Travel.',c6:'From 1 Video → 7 Assets',c6p:'Zeigen, wie ein Thema zu Storyboard, Thumbnail, Cover, Post, Promo und wiederverwendbarer Vorlage wird.',channelEyebrow:'WHERE TO REACH THEM',channelTitle:'Nicht nur Reichweite kaufen. Den nächsten Creator-Move kaufen.',channelLead:'Jede Plattform hat eine andere Aufgabe: YouTube für Search und Tiefe, Instagram für Discovery, Communities für Vertrauen, KOLs für Proof und Referral.',ch1:'Nicht nur Top-Creator einkaufen. Tutorials, Workflow- und Tool-Review-Kanäle priorisieren, damit das Produkt im Prozess auftaucht.',ch1r:'Search → How-to → Creator Proof → CTA',ch2:'Reels erzeugen Pain und Ergebnis; Carousels zeigen den Vorher/Nachher; Stories treiben Trial.',ch2r:'Reel Hook → Carousel Proof → Story Swipe-up',ch3:'Reddit, Discord, Creator-Newsletter und Tool-Communities können authentischere Proofs erzeugen als breite Media.',ch3r:'Pain discussion → Workflow reply → Template / Trial',ch4:'10K–100K-Creator priorisieren, die den „One-Person-Channel“-Pain selbst erleben.',ch4r:'Own workflow → Live demo → Before/After → Referral',promoEyebrow:'PROMOTION SYSTEM / EXECUTION',promoTitle:'CapCut trifft Creator genau im Workflow.',promoLead:'Keine einmalige Reichweite kaufen. Eine Creator Journey bauen: Pain erzeugt Bedarf, Proof schafft Vertrauen, Challenge bringt Trial, Reuse schafft Retention.',pt0:'01 / TRIGGER',pt0s:'Pain sichtbar machen',pt1:'02 / PROVE',pt1s:'Ergebnis zeigen',pt2:'03 / CONVERT',pt2s:'Interesse in Trial übersetzen',pt3:'04 / RETAIN',pt3s:'Aus Nutzung eine Routine machen',brief1:'Creator Brief',brief1p:'Jeder KOL löst einen echten Task: eigenes Skript mitbringen und in 10 Minuten ein Visual erstellen.',brief2:'Content Rule',brief2p:'Jeder Beitrag zeigt alten und neuen Workflow. Ergebnis vor Feature-Liste.',brief3:'Measurement',brief3p:'Aktionen messen: Watch → Click → Try → Create → Remix → Return.',wk1:'WEEK 01',wk1h:'Gemeinsamen Pain sichtbar machen',wk1p:'3–5 Pain-first Shorts veröffentlichen; jeder löst einen visuellen Job.',wk2:'WEEK 02',wk2h:'Creator beweisen lassen',wk2p:'KOLs zeigen ihren echten Script → Visual → Thumbnail Workflow.',wk3:'WEEK 03',wk3h:'Erste Nutzung auslösen',wk3p:'#FromScriptToVisual mit Templates, Prompt-Starter und Assets starten.',wk4:'WEEK 04',wk4h:'Nutzung in Reuse verwandeln',wk4p:'Dasselbe Thema wird zum Cover, Post und nächsten Asset.',execTitle:'Growth Loop: Pain → Proof → Trial → Output → Share → New Creator',execSub:'Jeder Touchpoint muss zum nächsten Schritt führen, nicht nur Views sammeln.',execMetric:'KPIs: CTR / Trial Start / First Output / Template Remix / 7-day Return',endTitle:'Aus „eine Person macht den Kanal“<br><span style="background:linear-gradient(90deg,#c084fc,#67e8f9);-webkit-background-clip:text;color:transparent">wird „eine Person hat ein Visual-Team“.</span>',endLead:'Der erste Grund, Design Studio auszuprobieren, sollte nicht „KI ist cool“ sein, sondern: Es löst heute genau den nervigsten visuellen Arbeitsschritt.',endCallout:'<b>Campaign CTA:</b> “Show us your workflow.”<br>Creator sendet sein nächstes Video-Skript; CapCut hilft, einen visuellen Engpass zu entfernen.',foot1:'User-observation-based campaign concept. Fokus: internationale YouTube- und Instagram-Solo-Creator.',sourceTitle:'Quellen'}
+};
+const steps={
+zh:[
+['01','脚本 → 分镜','痛点：脑子里已经有故事，但拍摄前只能靠文字或找参考图。','Design Studio：自然语言输入 → 多个视觉方向 → 继续对话调整。','Impact：减少“想象与拍摄之间”的空档；把脚本先变成可讨论、可拍的画面。'],
+['02','拍摄前 → 视觉预演','痛点：一个人很难同时想清楚镜头、构图、道具和空间关系。','Design Studio：Reference / Image generation / Expansion / 局部调整。','Impact：把拍摄前试错前置。'],
+['03','拍摄后 → 特殊画面','痛点：真人素材拍完后，常有补拍不划算、实拍难实现的镜头。','Design Studio：生成补充视觉、场景、概念画面，再回到视频流程。','Impact：减少为一个特殊镜头重新搭景或找素材。'],
+['04','发布前 → Thumbnail / Cover','痛点：内容剪完了，封面还要重新进入另一个设计工具。','Design Studio：从同一内容主题继续做封面、社媒图和 Promo Visual。','Impact：同一创意资产连续复用。'],
+['05','一条内容 → 多平台资产','痛点：YouTube、IG、Shorts、Stories 的尺寸和内容包装不同。','Design Studio：Resize / text editing / variation / batch workflow。','Impact：从“一条视频”变成“一套发布资产”。'],
+['06','长期 → 素材管理 / 复用','痛点：素材越做越多，最怕“找不到”和“重新做”。','Design Studio：内容资产分层、项目管理、模板复用。','Impact：降低 Retrieval Cost，让创作者的历史内容变成资产库。']
+],
+en:[],de:[]};
+steps.en=steps.zh.map(x=>[x[0],['Script → Storyboard','Before shooting → Visualize','After shooting → Special visuals','Before publishing → Thumbnail / Cover','One video → Multi-platform assets','Long-term → Manage & reuse assets'][parseInt(x[0])-1],['Pain: the story lives in your head, but pre-shooting is still text and scattered references.','Pain: a solo creator has to solve shot, framing, props and space at once.','Pain: some visual moments are expensive or impossible to reshoot.','Pain: the edit is done, but the cover starts in a different tool.','Pain: YouTube, IG, Shorts and Stories need different packaging.','Pain: assets pile up and the real cost becomes finding and reusing them.'][parseInt(x[0])-1],['Design Studio: natural-language brief → visual directions → keep iterating.','Design Studio: references, image generation, expansion and targeted edits.','Design Studio: generate supporting visuals and return to the video workflow.','Design Studio: continue from the same topic into cover, social and promo assets.','Design Studio: resize, text edits, variations and batch workflow.','Design Studio: structured assets, projects and reusable templates.'][parseInt(x[0])-1],x[4]]);
+steps.de=steps.zh.map(x=>[x[0],['Skript → Storyboard','Vor dem Dreh → Visualisieren','Nach dem Dreh → Special Visuals','Vor dem Publishing → Thumbnail / Cover','Ein Video → Multi-Platform Assets','Langfristig → Assets verwalten & wiederverwenden'][parseInt(x[0])-1],['Pain: Die Story steckt im Kopf, vor dem Dreh bleiben Text und verstreute Referenzen.','Pain: Ein Solo-Creator muss Shot, Framing, Props und Raum gleichzeitig lösen.','Pain: Manche Visuals sind teuer oder schwer nachzudrehen.','Pain: Der Edit ist fertig, aber das Cover startet in einem anderen Tool.','Pain: YouTube, IG, Shorts und Stories brauchen unterschiedliche Verpackung.','Pain: Assets wachsen an; Finden und Wiederverwenden wird zum eigentlichen Aufwand.'][parseInt(x[0])-1],['Design Studio: Natural-Language-Brief → Visual Directions → weiter iterieren.','Design Studio: References, Bildgenerierung, Expansion und gezielte Edits.','Design Studio: unterstützende Visuals generieren und in den Video-Workflow zurückführen.','Design Studio: vom gleichen Thema direkt Cover, Social und Promo weiterbauen.','Design Studio: Resize, Text-Edits, Variationen und Batch-Workflow.','Design Studio: strukturierte Assets, Projekte und wiederverwendbare Templates.'][parseInt(x[0])-1],x[4]]);
+const campDetails={
+zh:[['Pain-first Shorts','把“我一个人要做六份视觉工作”拍成反差：一个脚本，切成六个工具页面；然后只保留 Design Studio。','IG Reels + YT Shorts：前三秒先展示痛点，结尾 CTA 直接进入试用。'],['Creator Workflow SEO','围绕真实搜索问题生产教程，不讲“AI 设计”，只回答创作者今天要完成的任务。','YouTube Search + Google：长视频教程切成 Shorts，再导入社区讨论。'],['Creator Case Series','让 Creator 把自己的脚本、旧方法和新方法公开，建立“我也可以”的社会证明。','Micro KOL 10K–100K：重点看 workflow authenticity，不只看粉丝量。'],['Fix My Workflow','开放征集：把你最麻烦的一个视觉步骤发来，CapCut 公开帮你改。','Live / Discord / Reddit：问题本身就是内容。'],['Creator Template Drops','按垂类掉落模板，让用户先“拿走一个好用的东西”，再进入产品。','Template Hub + KOL：模板即传播钩子。'],['From 1 Video → 7 Assets','用同一个主题演示七个输出：Storyboard / Thumbnail / Cover / Post / Promo / Localization / Reuse。','跨平台连续剧式传播：一次内容，连续七次触达。']],
+en:[],de:[]};
+campDetails.en=campDetails.zh.map((d,i)=>[['Pain-first Shorts','Show the “six visual jobs for one person” contrast, then collapse them into Design Studio.','IG Reels + YT Shorts: pain in the first 3 seconds, trial CTA at the end.'],['Creator Workflow SEO','Answer real search questions. Do not sell “AI design”; solve today’s creator task.','YouTube Search + Google: long tutorial → Shorts → community thread.'],['Creator Case Series','Creators publish their script, old workflow and new workflow to create peer proof.','Micro creators 10K–100K: prioritize workflow authenticity over pure follower count.'],['Fix My Workflow','Open submissions: creators send one annoying visual step and CapCut fixes it live.','Live / Discord / Reddit: the problem itself becomes content.'],['Creator Template Drops','Drop useful templates by niche so users get value before product exploration.','Template Hub + KOL: the template is the acquisition hook.'],['From 1 Video → 7 Assets','Show seven outputs from one topic: storyboard, thumbnail, cover, post, promo, localization, reuse.','Cross-platform series: one piece of content, seven touchpoints.']][i]);
+campDetails.de=campDetails.zh.map((d,i)=>[['Pain-first Shorts','Die „sechs Visual-Jobs für eine Person“-Story zeigen und dann auf Design Studio reduzieren.','IG Reels + YT Shorts: Pain in den ersten 3 Sekunden, Trial-CTA am Ende.'],['Creator Workflow SEO','Reale Suchfragen beantworten – nicht „AI Design“ verkaufen, sondern einen Task lösen.','YouTube Search + Google: Long Tutorial → Shorts → Community.'],['Creator Case Series','Creator zeigen Skript, altes und neues Workflow-Setup.','Micro Creator 10K–100K: Authentizität vor Reichweite.'],['Fix My Workflow','Creator schicken einen visuellen Pain Point; CapCut löst ihn live.','Live / Discord / Reddit: Das Problem wird selbst zum Content.'],['Creator Template Drops','Nischen-Templates als sofort nutzbaren Einstieg verteilen.','Template Hub + KOL: Template als Acquisition Hook.'],['From 1 Video → 7 Assets','Sieben Assets aus einem Thema zeigen: Storyboard, Thumbnail, Cover, Post, Promo, Lokalisierung, Reuse.','Cross-platform Serie: ein Content-Topic, sieben Touchpoints.']][i]);
+function applyLang(lang){document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(content[lang][key]!==undefined)el.innerHTML=content[lang][key]});document.querySelectorAll('[data-i18n-html]').forEach(el=>{const key=el.dataset.i18nHtml;if(content[lang][key]!==undefined)el.innerHTML=content[lang][key]});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));document.documentElement.lang=lang==='zh'?'zh-CN':lang;renderStep(currentStep,lang)}
+const promoDetails={
+zh:[{t:'TRIGGER / Pain-first Shorts',o:'把创作者每天都在做的视觉杂事拍成 15 秒反差：脚本、找参考图、拼分镜、做封面、改尺寸、整理素材。',f:'IG Reels / YT Shorts / Paid Social',a:'看到自己的工作流，就会停下来。',k:'View-through / CTR'},{t:'PROVE / Creator Workflow',o:'不做品牌演示，做真实 Creator 操作：同一脚本，展示旧方法与 Design Studio 方法，并给出最终 Storyboard / Cover。',f:'YouTube Search / Creator KOL / Instagram Carousel',a:'看懂工作流，再复制这套方法。',k:'Watch time / Save / Click'},{t:'CONVERT / Creator Challenge',o:'开放 #FromScriptToVisual：上传自己的脚本，任选一个真实视觉任务完成；CapCut 提供模板、Prompt 起点和作品展示位。',f:'Template Hub / Creator Community / KOL',a:'带上你的脚本，先做出一个视觉资产。',k:'Trial start / First output / UGC submissions'},{t:'RETAIN / 1 Video → Asset System',o:'让用户继续把同一主题扩展成 Thumbnail、Cover、Post、Promo，并把成品沉淀成可复用模板与素材库。',f:'In-product prompts / Email / Creator Tips',a:'下一条内容，继续从这里开始。',k:'Remix / Asset reuse / 7-day return'}],
+en:[{t:'TRIGGER / Pain-first Shorts',o:'Turn the hidden visual workload into 15-second contrast: script, references, storyboard, thumbnail, resizing, asset sorting.',f:'IG Reels / YT Shorts / Paid Social',a:'Stop scrolling when you recognise your workflow.',k:'View-through / CTR'},{t:'PROVE / Creator Workflow',o:'Do not demo features. Show a real creator using one script with the old method and the Design Studio method, ending with the actual output.',f:'YouTube Search / Creator KOL / Instagram Carousel',a:'看懂工作流，再复制这套方法。',k:'Watch time / Save / Click'},{t:'CONVERT / Creator Challenge',o:'Launch #FromScriptToVisual: creators bring one real script and complete one visual task with a template, prompt starter and public showcase.',f:'Template Hub / Creator Community / KOL',a:'带上你的脚本，先做出一个视觉资产。',k:'Trial start / First output / UGC submissions'},{t:'RETAIN / 1 Video → Asset System',o:'Keep the same topic alive: turn it into thumbnail, cover, post and promo, then save reusable assets for the next upload.',f:'In-product prompts / Email / Creator Tips',a:'下一条内容，继续从这里开始。',k:'Remix / Asset reuse / 7-day return'}],
+de:[{t:'TRIGGER / Pain-first Shorts',o:'Die versteckte Visual-Arbeit in 15 Sekunden sichtbar machen: Skript, Referenzen, Storyboard, Thumbnail, Resize, Assets.',f:'IG Reels / YT Shorts / Paid Social',a:'Erkenne deinen eigenen Workflow.',k:'View-through / CTR'},{t:'PROVE / Creator Workflow',o:'Keine Feature-Demo. Ein echter Creator zeigt dasselbe Skript mit altem Workflow und Design Studio bis zum finalen Ergebnis.',f:'YouTube Search / Creator KOL / Instagram Carousel',a:'Workflow sehen. Workflow übernehmen.',k:'Watch time / Save / Click'},{t:'CONVERT / Creator Challenge',o:'#FromScriptToVisual: Creator bringen ein echtes Skript und lösen damit einen visuellen Task – mit Template, Prompt-Start und Showcase.',f:'Template Hub / Creator Community / KOL',a:'Bring dein Skript. Erstelle ein Asset.',k:'Trial start / First output / UGC submissions'},{t:'RETAIN / 1 Video → Asset System',o:'Ein Thema weiterverwenden: Thumbnail, Cover, Post und Promo erzeugen und für den nächsten Upload speichern.',f:'In-product prompts / Email / Creator Tips',a:'Komm für das nächste Asset zurück.',k:'Remix / Asset reuse / 7-day return'}]};
+let promoIndex=0;
+function renderPromo(i,lang){const d=promoDetails[lang][i];document.getElementById('promoDetail').innerHTML=`<div class="eyebrow">${d.t}</div><h3 style="font-size:30px;letter-spacing:-.04em;margin:8px 0 10px">${d.o}</h3><div class="promo-route"><div class="box"><h4>${lang==='zh'?'执行方式':lang==='en'?'FORMAT':'FORMAT'}</h4><p>${d.f}</p></div><div class="box"><h4>${lang==='zh'?'内容 CTA':lang==='en'?'CTA':'CTA'}</h4><p>${d.a}</p></div></div><div class="promo-meta"><div class="promo-stat"><b>${lang==='zh'?'目标':lang==='en'?'GOAL':'ZIEL'}</b><span>${i===0?'Reach':i===1?'Proof':i===2?'Trial':'Retention'}</span></div><div class="promo-stat"><b>${lang==='zh'?'内容':lang==='en'?'CONTENT':'CONTENT'}</b><span>${i===0?'Shorts':i===1?'Workflow Demo':i===2?'Challenge': 'Asset Reuse'}</span></div><div class="promo-stat"><b>${lang==='zh'?'触点':lang==='en'?'CHANNEL':'KANAL'}</b><span>${d.f.split(' / ')[0]}</span></div><div class="promo-stat"><b>${lang==='zh'?'指标':lang==='en'?'KPI':'KPI'}</b><span>${d.k}</span></div></div>`}
+document.querySelectorAll('.promo-tab').forEach(b=>b.addEventListener('click',()=>{promoIndex=+b.dataset.promo;document.querySelectorAll('.promo-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPromo(promoIndex,document.querySelector('.lang button.active').dataset.lang)}));
+renderPromo(0,'zh');
+let currentStep=0;
+function renderStep(i,lang){const d=steps[lang][i], c=document.getElementById('stepContent');c.innerHTML=`<div class="flowtop"><div><div class="eyebrow">${d[0]} / CREATOR JOB</div><h3 class="flowtitle">${d[1]}</h3></div><div class="pill good">${lang==='de'?'Production Impact':lang==='en'?'Production impact':'生产影响'}</div></div><div class="match"><div class="box old"><h4>${lang==='de'?'CURRENT WORKFLOW':lang==='en'?'CURRENT WORKFLOW':'现在怎么做'}</h4><p>${d[2]}</p></div><div class="box new"><h4>${lang==='de'?'DESIGN STUDIO':lang==='en'?'DESIGN STUDIO':'Design Studio 对应'}</h4><p>${d[3]}</p></div></div><div class="impact"><span class="pill good">${lang==='de'?'Lower effort':lang==='en'?'Lower effort':'降低工作量'}</span><span class="pill good">${lang==='de'?'Faster iteration':lang==='en'?'Faster iteration':'更快迭代'}</span><span class="pill good">${d[4]}</span></div>`}
+renderStep(0,'zh');
+document.querySelectorAll('.stepbtn').forEach(btn=>btn.addEventListener('click',()=>{currentStep=+btn.dataset.step;document.querySelectorAll('.stepbtn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderStep(currentStep,document.querySelector('.lang button.active').dataset.lang)}));
+document.querySelectorAll('.lang button').forEach(btn=>btn.addEventListener('click',()=>applyLang(btn.dataset.lang)));
+const modal=document.getElementById('modal');document.querySelectorAll('.camp').forEach((el,i)=>el.addEventListener('click',()=>{const lang=document.querySelector('.lang button.active').dataset.lang;const d=campDetails[lang][i];document.getElementById('modalTitle').textContent=d[0];document.getElementById('modalText').textContent=d[1];document.getElementById('modalRoute').textContent=d[2];modal.classList.add('open')}));document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const reachData = {
+  zh:{
+    youtube:{e:'YOUTUBE / SEARCH',t:'让 Creator 在解决问题的时候遇见 CapCut。',s:'围绕真实创作任务做搜索型内容：How to storyboard a YouTube video、How to make a thumbnail、How to visualize a video idea。',r:['Search','Tutorial','Proof','Trial'],bt:'Creator action chain',bs:'Search → Solve → Try',n:'重点不是曝光量，而是让搜索结果直接落到一个可复制的工作流。',a:[['入口','How-to / Workflow / Tool review'],['内容','8–12 min tutorial + 3 Shorts cutdowns'],['CTA','Use your own script → try one task']],seq:[['STEP 01','Search','用户带着任务来'],['STEP 02','Watch','看到完整 workflow'],['STEP 03','Copy','拿模板 / Prompt 开始'],['STEP 04','Create','第一次输出完成']]},
+    instagram:{e:'INSTAGRAM / DISCOVERY',t:'让 Creator 在刷案例的时候看见结果，而不是看功能。',s:'Reels 负责痛点和反差，Carousel 负责 Before / After，Stories 负责一键进入试用。',r:['Reel Hook','Before / After','Story','Trial'],bt:'Discovery action chain',bs:'Scroll → Save → Tap',n:'Instagram 的优势是模仿：把一个真实 Creator 的 workflow 变成可以复制的视觉范本。',a:[['入口','Reels / Carousel / Stories'],['内容','15s pain hook + 6-slide proof'],['CTA','Save template → Try Design Studio']],seq:[['STEP 01','Stop','前三秒击中痛点'],['STEP 02','Save','收藏可复制案例'],['STEP 03','Tap','进入模板 / 产品'],['STEP 04','Remix','用自己的脚本重做']]},
+    community:{e:'COMMUNITIES / TRUST',t:'让 CapCut 出现在 Creator 讨论问题的地方。',s:'进入 Reddit、Discord、Creator Newsletter、垂直社群，不投硬广，直接回答一个真实 workflow 问题。',r:['Pain thread','Useful reply','Template','Trial'],bt:'Trust action chain',bs:'Ask → Reply → Use',n:'社区更适合建立可信度：先帮助解决问题，再把工具作为方法的一部分。',a:[['入口','Reddit / Discord / Newsletter'],['内容','Workflow teardown / template drop'],['CTA','Try the exact setup']],seq:[['STEP 01','Ask','Creator 描述卡点'],['STEP 02','Reply','CapCut 给具体方案'],['STEP 03','Use','模板直接拿走'],['STEP 04','Share','结果回到社区']]},
+    kol:{e:'CREATOR KOL / PROOF',t:'让同行替 CapCut 证明它真的能省时间。',s:'重点找 10K–100K 的真实 Solo Creator：带自己的脚本、素材和旧流程，公开完成一次任务。',r:['Own workflow','Live demo','Before / After','Referral'],bt:'Peer proof chain',bs:'Trust → Try → Share',n:'对目标用户而言，同类 Creator 的工作流比品牌讲解更有说服力。',a:[['入口','Micro KOL / Creator collabs'],['内容','Real task / Live build / Case'],['CTA','Submit your workflow']],seq:[['STEP 01','Show','先展示旧方法'],['STEP 02','Build','现场完成任务'],['STEP 03','Compare','前后结果并排'],['STEP 04','Refer','邀请下一位 Creator']]}
+  },
+  en:{
+    youtube:{e:'YOUTUBE / SEARCH',t:'Meet creators when they are solving a problem.',s:'Build search-led content around real creator tasks: how to storyboard, make thumbnails and visualize video ideas.',r:['Search','Tutorial','Proof','Trial'],bt:'Creator action chain',bs:'Search → Solve → Try',n:'The goal is not reach alone. Every search result should lead to a repeatable workflow.',a:[['Entry','How-to / Workflow / Tool review'],['Content','8–12 min tutorial + 3 Shorts cutdowns'],['CTA','Use your own script → try one task']],seq:[['STEP 01','Search','Arrive with a task'],['STEP 02','Watch','See the full workflow'],['STEP 03','Copy','Take a template / prompt'],['STEP 04','Create','Finish the first output']]},
+    instagram:{e:'INSTAGRAM / DISCOVERY',t:'Show the result while creators are discovering ideas.',s:'Use Reels for pain and contrast, Carousel for Before / After, Stories for the trial handoff.',r:['Reel Hook','Before / After','Story','Trial'],bt:'Discovery action chain',bs:'Scroll → Save → Tap',n:'Instagram is built for imitation: turn a real creator workflow into something viewers can copy.',a:[['Entry','Reels / Carousel / Stories'],['Content','15s pain hook + 6-slide proof'],['CTA','Save template → Try Design Studio']],seq:[['STEP 01','Stop','Hit the pain in 3s'],['STEP 02','Save','Save a copyable example'],['STEP 03','Tap','Enter template / product'],['STEP 04','Remix','Rebuild with your script']]},
+    community:{e:'COMMUNITIES / TRUST',t:'Show up where creators discuss their actual workflow problems.',s:'Use Reddit, Discord, newsletters and niche communities to answer one real workflow question instead of placing a hard ad.',r:['Pain thread','Useful reply','Template','Trial'],bt:'Trust action chain',bs:'Ask → Reply → Use',n:'Communities build trust when the tool appears as part of the solution, not the pitch.',a:[['Entry','Reddit / Discord / Newsletter'],['Content','Workflow teardown / template drop'],['CTA','Try the exact setup']],seq:[['STEP 01','Ask','A creator shares a pain'],['STEP 02','Reply','CapCut gives a concrete fix'],['STEP 03','Use','Take the template'],['STEP 04','Share','Bring the result back']]},
+    kol:{e:'CREATOR KOL / PROOF',t:'Let peers prove that the workflow actually saves time.',s:'Prioritize 10K–100K Solo Creators who bring their own script, assets and old process to a public task.',r:['Own workflow','Live demo','Before / After','Referral'],bt:'Peer proof chain',bs:'Trust → Try → Share',n:'For this audience, a peer creator workflow is stronger proof than a brand feature tour.',a:[['Entry','Micro KOL / Creator collabs'],['Content','Real task / Live build / Case'],['CTA','Submit your workflow']],seq:[['STEP 01','Show','Show the old method'],['STEP 02','Build','Complete the task live'],['STEP 03','Compare','Put results side by side'],['STEP 04','Refer','Invite the next creator']]}
+  },
+  de:{
+    youtube:{e:'YOUTUBE / SEARCH',t:'CapCut trifft Creator genau beim Lösen eines Problems.',s:'Suchbasierte Inhalte zu echten Creator-Tasks: Storyboard, Thumbnail und Visualisierung von Videoideen.',r:['Search','Tutorial','Proof','Trial'],bt:'Creator action chain',bs:'Search → Solve → Try',n:'Nicht nur Reichweite: Jeder Search-Treffer soll in einen wiederholbaren Workflow führen.',a:[['Einstieg','How-to / Workflow / Tool Review'],['Content','8–12 Min Tutorial + 3 Shorts'],['CTA','Eigenes Skript nutzen → Task testen']],seq:[['STEP 01','Search','Mit einem Task starten'],['STEP 02','Watch','Workflow sehen'],['STEP 03','Copy','Template / Prompt übernehmen'],['STEP 04','Create','Erstes Ergebnis bauen']]},
+    instagram:{e:'INSTAGRAM / DISCOVERY',t:'Creator sehen das Ergebnis, während sie nach Ideen suchen.',s:'Reels zeigen Pain und Kontrast, Carousels Before / After, Stories führen direkt zum Trial.',r:['Reel Hook','Before / After','Story','Trial'],bt:'Discovery action chain',bs:'Scroll → Save → Tap',n:'Instagram ist ideal für Imitation: Ein echter Creator-Workflow wird zum kopierbaren Beispiel.',a:[['Einstieg','Reels / Carousel / Stories'],['Content','15s Pain Hook + 6 Slides'],['CTA','Template speichern → testen']],seq:[['STEP 01','Stop','Pain in 3s zeigen'],['STEP 02','Save','Beispiel speichern'],['STEP 03','Tap','Template / Produkt öffnen'],['STEP 04','Remix','Mit eigenem Skript neu bauen']]},
+    community:{e:'COMMUNITIES / TRUST',t:'CapCut taucht dort auf, wo Creator echte Workflow-Probleme diskutieren.',s:'Reddit, Discord, Newsletter und Nischen-Communities: erst ein konkretes Problem lösen, dann das Tool zeigen.',r:['Pain thread','Useful reply','Template','Trial'],bt:'Trust action chain',bs:'Ask → Reply → Use',n:'Communities bauen Vertrauen auf, wenn das Tool Teil der Lösung wird – nicht der Werbesatz.',a:[['Einstieg','Reddit / Discord / Newsletter'],['Content','Workflow teardown / Template Drop'],['CTA','Setup direkt testen']],seq:[['STEP 01','Ask','Pain wird beschrieben'],['STEP 02','Reply','Konkrete Lösung geben'],['STEP 03','Use','Template übernehmen'],['STEP 04','Share','Ergebnis zurückspielen']]},
+    kol:{e:'CREATOR KOL / PROOF',t:'Peers beweisen, dass der Workflow wirklich Zeit spart.',s:'10K–100K Solo Creator priorisieren: eigenes Skript, eigene Assets und alter Workflow werden live getestet.',r:['Own workflow','Live demo','Before / After','Referral'],bt:'Peer proof chain',bs:'Trust → Try → Share',n:'Für diese Zielgruppe zählt Creator-Proof stärker als eine reine Feature-Demo.',a:[['Einstieg','Micro KOL / Creator Collabs'],['Content','Real Task / Live Build / Case'],['CTA','Workflow einreichen']],seq:[['STEP 01','Show','Alten Workflow zeigen'],['STEP 02','Build','Task live lösen'],['STEP 03','Compare','Ergebnisse vergleichen'],['STEP 04','Refer','Nächsten Creator einladen']]}
+  }
+};
+let reachChannel='youtube';
+function renderReach(channel,lang){
+  const d=reachData[lang][channel];
+  document.getElementById('reachEyebrow').textContent=d.e;
+  document.getElementById('reachTitle').textContent=d.t;
+  document.getElementById('reachSummary').textContent=d.s;
+  document.getElementById('reachBoardTitle').textContent=d.bt;
+  document.getElementById('reachBoardSub').textContent=d.bs;
+  document.getElementById('reachNote').textContent=d.n;
+  document.getElementById('reachRoute').innerHTML=d.r.map(x=>`<span class="route-node">${x}</span>`).join('');
+  document.getElementById('channelActions').innerHTML=d.a.map(x=>`<div class="channel-action"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  document.getElementById('channelSequence').innerHTML=d.seq.map(x=>`<div class="sequence-card"><div class="step">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('');
+  const widths={youtube:88,instagram:76,community:58,kol:84};
+  document.getElementById('reachMeter').style.width=widths[channel]+'%';
+  document.querySelectorAll('.channel-tab').forEach(b=>b.classList.toggle('active',b.dataset.channel===channel));
+}
+document.querySelectorAll('.channel-tab').forEach(b=>b.addEventListener('click',()=>{reachChannel=b.dataset.channel;renderReach(reachChannel,document.querySelector('.lang button.active').dataset.lang)}));
+document.querySelectorAll('.device-bar button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.device-bar button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  const d=b.dataset.device;
+  const target=document.querySelector('.channel-detail');
+  target.style.transition='max-width .28s ease, margin .28s ease, transform .28s ease';
+  if(d==='mobile'){target.style.maxWidth='420px';target.style.margin='0 auto';}
+  else if(d==='tablet'){target.style.maxWidth='760px';target.style.margin='0 auto';}
+  else {target.style.maxWidth='none';target.style.margin='0';}
+}));
+function refreshReach(lang){renderReach(reachChannel,lang);}
+const oldApplyLang=applyLang;
+applyLang=function(lang){oldApplyLang(lang);refreshReach(lang);}
+renderReach('youtube','zh');
+
+const progress=document.createElement('div');
+progress.setAttribute('aria-hidden','true');
+progress.style.cssText='position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#b56cff,#36d6ef);z-index:80;box-shadow:0 0 14px rgba(181,108,255,.35);pointer-events:none;';
+document.body.appendChild(progress);
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(h?window.scrollY/h*100:0)+'%';},{passive:true});
+
+const sections=[...document.querySelectorAll('section[id],header[id]')];
+const navAnchors=[...document.querySelectorAll('.navlinks a')];
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navAnchors.forEach(a=>a.classList.toggle('active-nav',a.getAttribute('href')==='#'+e.target.id));}}),{threshold:.35});
+sections.forEach(s=>navIO.observe(s));
+
+document.querySelectorAll('.persona').forEach((card,i)=>card.addEventListener('click',()=>{
+  document.querySelectorAll('.persona').forEach(x=>x.classList.remove('active'));card.classList.add('active');
+  document.getElementById('workflow').scrollIntoView({behavior:'smooth',block:'start'});
+  currentStep=i*2; currentStep=Math.min(currentStep,5);
+  document.querySelectorAll('.stepbtn').forEach(x=>x.classList.toggle('active',+x.dataset.step===currentStep));
+  renderStep(currentStep,document.querySelector('.lang button.active').dataset.lang);
+}));
+
+</script>
+</body></html>
